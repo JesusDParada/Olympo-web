@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLYMPO — Entrenador biométrico con IA</title>
+    <meta name="description"
+        content="OLYMPO es un entrenador de fuerza con detección de pose en tiempo real: cuenta tus repeticiones con la cámara sobre 873 ejercicios y rutinas a tu medida. Únete a la beta.">
+    <meta name="theme-color" content="#111508">
+    <link rel="icon" href="assets/olympo-logo.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OLYMPO — Entrenador biométrico con IA">
+    <meta property="og:description"
+        content="La IA cuenta. Tú levantas. Detección de pose en tiempo real, 873 ejercicios y rutinas a tu medida.">
+    <meta property="og:image" content="assets/olympo-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           OLYMPO — Landing (Cyber-Fitness Brutalist)
+           Sistema de diseño heredado de Design/DESIGN.md
+           ============================================================ */
+        :root {
+            --surface: #111508;
+            --sc-low: #1a1d10;
+            --sc: #1e2113;
+            --sc-high: #282b1d;
+            --sc-highest: #333627;
+
+            --outline: #444933;
+            --outline-strong: #8e9379;
+
+            --lime: #c3f400;
+            --lime-dim: #abd600;
+            --lime-2: #b4e930;
+
+            --on: #e2e4cf;
+            --on-var: #c4c9ac;
+            --muted: #888d72;
+            --white: #ffffff;
+            --error: #ff5a5a;
+
+            --display: 'Space Grotesk', sans-serif;
+            --body: 'Lexend', sans-serif;
+
+            --hud-h: 68px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--hud-h) + 16px);
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--surface);
+            color: var(--on);
+            font-family: var(--body);
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Textura sutil de rejilla brutalista */
+            background-image:
+                linear-gradient(var(--sc-low) 1px, transparent 1px),
+                linear-gradient(90deg, var(--sc-low) 1px, transparent 1px);
+            background-size: 48px 48px;
+            background-position: -1px -1px;
+        }
+
+        ::selection {
+            background: var(--lime);
+            color: var(--surface);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--lime);
+            outline-offset: 3px;
+        }
+
+        /* ---------- Layout ---------- */
+        .container {
+            width: min(1220px, 100% - 40px);
+            margin-inline: auto;
+        }
+
+        .section {
+            padding: clamp(64px, 9vw, 128px) 0;
+            position: relative;
+        }
+
+        /* ---------- Tipografía / utilidades ---------- */
+        .eyebrow {
+            font-family: var(--display);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--lime);
+            display: inline-block;
+        }
+
+        .eyebrow.muted {
+            color: var(--muted);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--display);
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            line-height: 1.02;
+            text-transform: uppercase;
+        }
+
+        .h2 {
+            font-size: clamp(2rem, 4.4vw, 3.25rem);
+            margin: 18px 0 20px;
+        }
+
+        .lede {
+            font-size: clamp(1rem, 1.4vw, 1.15rem);
+            color: var(--on-var);
+            max-width: 60ch;
+        }
+
+        .lime {
+            color: var(--lime);
+        }
+
+        /* ---------- Botones ---------- */
+        .btn {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 16px 26px;
+            border: 2px solid var(--surface);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease;
+            background: var(--lime);
+            color: var(--surface);
+            white-space: nowrap;
+            /* corte a 45° en la esquina superior derecha */
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+            box-shadow: 6px 6px 0 rgba(195, 244, 0, .28);
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 rgba(195, 244, 0, .4);
+        }
+
+        .btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 rgba(195, 244, 0, .4);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--on);
+            border-color: var(--outline-strong);
+            box-shadow: none;
+            clip-path: none;
+        }
+
+        .btn.ghost:hover {
+            background: var(--on);
+            color: var(--surface);
+            border-color: var(--on);
+            transform: translate(-2px, -2px);
+        }
+
+        .btn.small {
+            padding: 11px 18px;
+            font-size: 13px;
+        }
+
+        /* ============================================================
+           HUD / Barra superior
+           ============================================================ */
+        .hud {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--hud-h);
+            display: flex;
+            align-items: center;
+            background: rgba(17, 21, 8, .78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .hud .container {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            width: min(1220px, 100% - 40px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+        }
+
+        .brand img {
+            height: 30px;
+            width: auto;
+        }
+
+        .brand .word {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.16em;
+            color: var(--white);
+        }
+
+        .hud-nav {
+            display: flex;
+            gap: 26px;
+        }
+
+        .hud-nav a {
+            font-family: var(--display);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--on-var);
+            position: relative;
+            padding: 4px 0;
+            transition: color .15s ease;
+        }
+
+        .hud-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: var(--lime);
+            transition: width .2s ease;
+        }
+
+        .hud-nav a:hover {
+            color: var(--white);
+        }
+
+        .hud-nav a:hover::after {
+            width: 100%;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--display);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--lime);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--lime);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .hero {
+            position: relative;
+            padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 6vw, 88px);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero-bg svg {
+            position: absolute;
+            top: -6%;
+            right: -8%;
+            width: 780px;
+            max-width: 90%;
+            height: auto;
+            opacity: .5;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.9rem, 8vw, 5.6rem);
+            margin: 22px 0 24px;
+        }
+
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero h1 .line > span {
+            display: block;
+        }
+
+        .hero-sub {
+            font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+            color: var(--on-var);
+            max-width: 52ch;
+            margin-bottom: 34px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            border-top: 1px solid var(--outline);
+            padding-top: 22px;
+        }
+
+        .hero-stats .hs {
+            font-family: var(--display);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .hero-stats .hs b {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--lime);
+        }
+
+        /* --- Panel terminal (firma) --- */
+        .terminal {
+            position: relative;
+            background: linear-gradient(180deg, var(--sc) 0%, var(--sc-low) 100%);
+            border: 1px solid var(--outline);
+            padding: 26px;
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, .35);
+        }
+
+        .terminal::before,
+        .terminal::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--lime);
+        }
+
+        .terminal::before {
+            top: -1px;
+            left: -1px;
+            border-right: 0;
+            border-bottom: 0;
+        }
+
+        .terminal::after {
+            bottom: -1px;
+            right: -1px;
+            border-left: 0;
+            border-top: 0;
+        }
+
+        .terminal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--display);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px dashed var(--outline);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .terminal-logo {
+            display: flex;
+            justify-content: center;
+            padding: 8px 0 20px;
+        }
+
+        .terminal-logo img {
+            width: min(230px, 62%);
+            height: auto;
+            animation: logoGlow 4.5s ease-in-out infinite;
+        }
+
+        .readout {
+            display: grid;
+            gap: 12px;
+            font-family: var(--display);
+            border-top: 1px solid var(--outline);
+            padding-top: 16px;
+        }
+
+        .readout .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--on-var);
+        }
+
+        .readout .row .k {
+            color: var(--muted);
+        }
+
+        .readout .row .v {
+            color: var(--lime);
+            font-weight: 700;
+        }
+
+        .readout .reps {
+            font-size: 15px;
+        }
+
+        .seg {
+            display: flex;
+            gap: 3px;
+        }
+
+        .seg i {
+            width: 9px;
+            height: 16px;
+            background: var(--sc-highest);
+            display: inline-block;
+        }
+
+        .seg i.on {
+            background: var(--lime);
+            box-shadow: 0 0 6px rgba(195, 244, 0, .55);
+            animation: blockIn .5s backwards;
+        }
+
+        /* ============================================================
+           Divisor de circuito (pulso viajero)
+           ============================================================ */
+        .divider {
+            position: relative;
+            height: 2px;
+            margin: 0;
+            background: linear-gradient(90deg, transparent, var(--outline) 8%, var(--outline) 92%, transparent);
+            overflow: hidden;
+        }
+
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -25%;
+            width: 25%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--lime), transparent);
+            animation: sweep 4s linear infinite;
+        }
+
+        /* ============================================================
+           Banda de estadísticas
+           ============================================================ */
+        .stats-band {
+            background: var(--sc-low);
+            border-top: 1px solid var(--outline);
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat {
+            padding: clamp(28px, 4vw, 44px) 24px;
+            border-right: 1px solid var(--outline);
+            text-align: left;
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat .num {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            color: var(--white);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .stat .num .u {
+            color: var(--lime);
+        }
+
+        .stat .lbl {
+            font-family: var(--display);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* ============================================================
+           El sistema (grid de módulos)
+           ============================================================ */
+        .head-block {
+            max-width: 720px;
+            margin-bottom: clamp(40px, 5vw, 64px);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--outline);
+            border-left: 1px solid var(--outline);
+        }
+
+        .fcard {
+            border-right: 1px solid var(--outline);
+            border-bottom: 1px solid var(--outline);
+            padding: 32px 28px 36px;
+            background: var(--surface);
+            transition: background-color .2s ease, transform .2s ease;
+            position: relative;
+        }
+
+        .fcard:hover {
+            background: var(--sc);
+            transform: translateY(-3px);
+            z-index: 2;
+            box-shadow: inset 0 0 0 2px var(--lime);
+        }
+
+        .fcard .tag {
+            font-family: var(--display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--surface);
+            background: var(--lime-2);
+            padding: 4px 10px;
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .fcard .ficon {
+            margin-bottom: 18px;
+            color: var(--lime);
+        }
+
+        .fcard h3 {
+            font-size: 21px;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .fcard p {
+            font-size: 15px;
+            color: var(--on-var);
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           Spotlight IA — Motor de pose
+           ============================================================ */
+        .ia {
+            background: var(--sc-low);
+            border-top: 1px solid var(--outline);
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .ia-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: clamp(36px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .ia-points {
+            list-style: none;
+            margin: 28px 0 30px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .ia-points li {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            font-size: 15.5px;
+            color: var(--on-var);
+        }
+
+        .ia-points .mk {
+            flex: none;
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            display: grid;
+            place-items: center;
+            font-family: var(--display);
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .note-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--display);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--lime);
+            border: 1px dashed var(--lime-dim);
+            padding: 9px 14px;
+        }
+
+        /* --- Mock de la app --- */
+        .phone-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone {
+            position: relative;
+            width: min(320px, 82%);
+            aspect-ratio: 9 / 18.5;
+            background: var(--surface);
+            border: 2px solid var(--outline-strong);
+            box-shadow: 12px 12px 0 rgba(0, 0, 0, .4);
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .phone .pbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--display);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--outline);
+            padding-bottom: 10px;
+        }
+
+        .phone .exercise {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .phone .repbox {
+            background: var(--sc);
+            border: 1px solid var(--outline);
+            padding: 18px 16px;
+            text-align: center;
+        }
+
+        .phone .repbox .big {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 62px;
+            line-height: .9;
+            color: var(--lime);
+            letter-spacing: -0.04em;
+        }
+
+        .phone .repbox .cap {
+            font-family: var(--display);
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .phone .meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .phone .meta .m {
+            border: 1px solid var(--outline);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .phone .meta .m span {
+            display: block;
+            font-family: var(--display);
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .phone .meta .m b {
+            font-family: var(--display);
+            font-size: 20px;
+            color: var(--white);
+        }
+
+        .phone .pconf {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--display);
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .phone .pcta {
+            margin-top: auto;
+            background: var(--lime);
+            color: var(--surface);
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 13px;
+        }
+
+        .phone .pip {
+            position: absolute;
+            top: 58px;
+            right: 22px;
+            width: 92px;
+            height: 116px;
+            background: #0a0d03;
+            border: 2px solid var(--lime);
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, .5);
+            overflow: hidden;
+        }
+
+        .phone .pip .rec {
+            position: absolute;
+            top: 5px;
+            left: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: var(--display);
+            font-size: 8px;
+            letter-spacing: 0.12em;
+            color: var(--lime);
+        }
+
+        .phone .pip .rec i {
+            width: 6px;
+            height: 6px;
+            background: var(--error);
+            border-radius: 50%;
+            animation: blink 1.4s infinite;
+        }
+
+        .phone .pip .zoom {
+            position: absolute;
+            bottom: 4px;
+            right: 5px;
+            font-family: var(--display);
+            font-size: 8px;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           Biblioteca
+           ============================================================ */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .chip {
+            font-family: var(--display);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--on);
+            border: 1px solid var(--outline);
+            padding: 9px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: border-color .18s ease, color .18s ease;
+        }
+
+        .chip:hover {
+            border-color: var(--lime);
+        }
+
+        .chip b {
+            color: var(--lime);
+            font-weight: 700;
+        }
+
+        .marquee {
+            margin-top: 44px;
+            overflow: hidden;
+            position: relative;
+            border-top: 1px solid var(--outline);
+            border-bottom: 1px solid var(--outline);
+            padding: 28px 0;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 16px;
+            animation: marquee 46s linear infinite;
+        }
+
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .ex {
+            position: relative;
+            width: 230px;
+            height: 172px;
+            flex: none;
+            border: 1px solid var(--outline);
+            overflow: hidden;
+        }
+
+        .ex img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.05) brightness(.72);
+            transition: filter .35s ease, transform .5s ease;
+        }
+
+        .ex::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--lime);
+            mix-blend-mode: color;
+            opacity: .55;
+            transition: opacity .35s ease;
+            pointer-events: none;
+        }
+
+        .ex .cap {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 2;
+            font-family: var(--display);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--surface);
+            background: var(--lime);
+            padding: 5px 9px;
+        }
+
+        .ex:hover img {
+            filter: none;
+            transform: scale(1.06);
+        }
+
+        .ex:hover::after {
+            opacity: 0;
+        }
+
+        /* ============================================================
+           Roadmap
+           ============================================================ */
+        .roadmap {
+            background: var(--sc-low);
+            border-top: 1px solid var(--outline);
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .timeline {
+            margin-top: clamp(40px, 5vw, 60px);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 9px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--outline) 0 10px, transparent 10px 18px);
+        }
+
+        .node {
+            position: relative;
+            padding: 0 16px 0 0;
+        }
+
+        .node .knob {
+            width: 20px;
+            height: 20px;
+            background: var(--surface);
+            border: 2px solid var(--lime);
+            transform: rotate(45deg);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 22px;
+        }
+
+        .node:first-child .knob {
+            background: var(--lime);
+        }
+
+        .node .step {
+            font-family: var(--display);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .node h3 {
+            font-size: 16px;
+            letter-spacing: -0.01em;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .node p {
+            font-size: 13.5px;
+            color: var(--on-var);
+            padding-right: 12px;
+        }
+
+        /* ============================================================
+           Waitlist / Acceso
+           ============================================================ */
+        .access-panel {
+            border: 2px solid var(--lime);
+            background:
+                radial-gradient(120% 140% at 100% 0%, rgba(195, 244, 0, .08), transparent 60%),
+                var(--sc);
+            padding: clamp(36px, 6vw, 68px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(32px, 5vw, 64px);
+            align-items: center;
+            box-shadow: 12px 12px 0 rgba(0, 0, 0, .35);
+        }
+
+        .access-panel h2 {
+            font-size: clamp(2rem, 4.2vw, 3rem);
+        }
+
+        .access-panel .lede {
+            margin-top: 16px;
+        }
+
+        .wl-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .wl-form label {
+            font-family: var(--display);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--lime);
+        }
+
+        .wl-form input {
+            background: var(--surface);
+            border: 2px solid var(--outline);
+            color: var(--white);
+            font-family: var(--body);
+            font-size: 16px;
+            padding: 16px;
+            outline: none;
+            transition: border-color .15s ease;
+        }
+
+        .wl-form input:focus {
+            border-color: var(--lime);
+        }
+
+        .wl-form button {
+            width: 100%;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .wl-msg {
+            font-size: 13.5px;
+            min-height: 18px;
+            color: var(--muted);
+        }
+
+        .wl-msg.is-error {
+            color: var(--error);
+        }
+
+        .wl-fine {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .wl-success {
+            border: 2px solid var(--lime);
+            padding: 28px;
+            background: var(--sc);
+        }
+
+        .wl-success .ok {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wl-success .ok::before {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background: var(--lime);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+        }
+
+        .wl-success p {
+            color: var(--on-var);
+            font-size: 15px;
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* ============================================================
+           Footer
+           ============================================================ */
+        .footer {
+            padding: clamp(48px, 6vw, 80px) 0 40px;
+            border-top: 1px solid var(--outline);
+        }
+
+        .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .footer .brand img {
+            height: 40px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 28px;
+        }
+
+        .footer-nav a {
+            font-family: var(--display);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--on-var);
+            transition: color .15s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--lime);
+        }
+
+        .footer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--outline);
+            padding-top: 24px;
+            font-family: var(--display);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .footer-bar .tagline {
+            color: var(--outline-strong);
+        }
+
+        /* ============================================================
+           Animaciones
+           ============================================================ */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .28; }
+        }
+
+        @keyframes sweep {
+            to { left: 125%; }
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(195, 244, 0, .15)); }
+            50% { filter: drop-shadow(0 0 22px rgba(195, 244, 0, .5)); }
+        }
+
+        @keyframes blockIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-50% - 8px)); }
+        }
+
+        @keyframes tracePulse {
+            to { stroke-dashoffset: -100; }
+        }
+
+        /* Boot: elementos del hero entran en secuencia */
+        .boot {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: bootUp .75s cubic-bezier(.2, .7, .2, 1) forwards;
+        }
+
+        @keyframes bootUp {
+            to { opacity: 1; transform: none; }
+        }
+
+        .boot.d1 { animation-delay: .08s; }
+        .boot.d2 { animation-delay: .18s; }
+        .boot.d3 { animation-delay: .30s; }
+        .boot.d4 { animation-delay: .42s; }
+        .boot.d5 { animation-delay: .56s; }
+        .boot.d6 { animation-delay: .70s; }
+
+        .clip-in {
+            animation: clipIn .8s cubic-bezier(.2, .7, .2, 1) forwards;
+            clip-path: inset(0 100% 0 0);
+        }
+
+        @keyframes clipIn {
+            to { clip-path: inset(0 0 0 0); }
+        }
+
+        .hero h1 .l1 { animation-delay: .22s; }
+        .hero h1 .l2 { animation-delay: .38s; }
+
+        /* Reveal por scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal.rd1 { transition-delay: .08s; }
+        .reveal.rd2 { transition-delay: .16s; }
+        .reveal.rd3 { transition-delay: .24s; }
+
+        .hero-trace {
+            stroke-dasharray: 8 92;
+            animation: tracePulse 3.2s linear infinite;
+        }
+
+        .hero-trace.t2 { animation-duration: 4.1s; animation-delay: .6s; }
+        .hero-trace.t3 { animation-duration: 5s; animation-delay: 1.1s; }
+
+        /* ============================================================
+           Responsive
+           ============================================================ */
+        @media (max-width: 940px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .terminal { max-width: 460px; margin-inline: auto; }
+            .ia-grid { grid-template-columns: 1fr; }
+            .phone-wrap { order: -1; }
+            .access-panel { grid-template-columns: 1fr; }
+            .feature-grid { grid-template-columns: repeat(2, 1fr); }
+            .timeline { grid-template-columns: 1fr; gap: 0; }
+            .timeline::before {
+                top: 0;
+                bottom: 0;
+                left: 9px;
+                right: auto;
+                width: 2px;
+                height: auto;
+                background: repeating-linear-gradient(180deg, var(--outline) 0 10px, transparent 10px 18px);
+            }
+            .node { padding: 0 0 34px 40px; }
+            .node .knob { position: absolute; left: 0; top: 2px; margin: 0; }
+        }
+
+        .cta-short { display: none; }
+
+        @media (max-width: 720px) {
+            .hud-nav, .status { display: none; }
+            .hud-cta .cta-full { display: none; }
+            .hud-cta .cta-short { display: inline; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: 0; }
+            .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--outline); }
+        }
+
+        @media (max-width: 520px) {
+            .feature-grid { grid-template-columns: 1fr; }
+            .hero-cta .btn { width: 100%; justify-content: center; }
+            .footer-bar { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ============================================================
+           Movimiento reducido
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .boot, .reveal, .clip-in {
+                opacity: 1 !important;
+                transform: none !important;
+                clip-path: none !important;
+            }
+            .marquee-track { animation: none !important; }
+            .dot, .pip .rec i { animation: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================== HUD ===================== -->
+    <header class="hud">
+        <div class="container">
+            <a class="brand" href="#top" aria-label="OLYMPO — inicio">
+                <img src="assets/olympo-logo.png" alt="Logo OLYMPO">
+                <span class="word">OLYMPO</span>
+            </a>
+            <nav class="hud-nav" aria-label="Secciones">
+                <a href="#sistema">Sistema</a>
+                <a href="#ia">IA</a>
+                <a href="#biblioteca">Biblioteca</a>
+                <a href="#roadmap">Roadmap</a>
+            </nav>
+            <span class="status"><span class="dot"></span> Beta // System Online</span>
+            <a href="#acceso" class="btn small hud-cta"><span class="cta-full">Solicitar acceso</span><span
+                    class="cta-short">Acceso</span></a>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===================== HERO ===================== -->
+        <section class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <svg viewBox="0 0 780 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="470" cy="300" r="270" stroke="#444933" stroke-width="1" opacity=".5" />
+                    <circle cx="470" cy="300" r="190" stroke="#444933" stroke-width="1" opacity=".4" />
+                    <path d="M30 500 L300 230" stroke="#444933" stroke-width="1" opacity=".5" />
+                    <path d="M120 590 L420 290" stroke="#444933" stroke-width="1" opacity=".35" />
+                    <!-- trazas de circuito -->
+                    <path class="hero-trace" pathLength="100" d="M470 40 V120 H600 V210" stroke="#c3f400"
+                        stroke-width="2" />
+                    <path class="hero-trace t2" pathLength="100" d="M700 300 H560 V400 H620" stroke="#c3f400"
+                        stroke-width="2" />
+                    <path class="hero-trace t3" pathLength="100" d="M300 560 H430 V470" stroke="#c3f400"
+                        stroke-width="2" />
+                    <circle cx="600" cy="210" r="4" fill="#c3f400" />
+                    <circle cx="620" cy="400" r="4" fill="#c3f400" />
+                    <circle cx="430" cy="470" r="4" fill="#c3f400" />
+                    <circle cx="470" cy="40" r="4" fill="#c3f400" />
+                </svg>
+            </div>
+
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="eyebrow boot d1">// Entrenador biométrico · Beta v0.9</span>
+                        <h1>
+                            <span class="line"><span class="l1 clip-in">La IA cuenta.</span></span>
+                            <span class="line"><span class="l2 clip-in lime">Tú levantas.</span></span>
+                        </h1>
+                        <p class="hero-sub boot d4">OLYMPO es un entrenador de fuerza con detección de pose en tiempo
+                            real. Cuenta tus repeticiones con la cámara, arma rutinas a tu medida sobre 873 ejercicios y
+                            sincroniza cada sesión en la nube.</p>
+                        <div class="hero-cta boot d5">
+                            <a href="#acceso" class="btn">Solicitar acceso</a>
+                            <a href="#sistema" class="btn ghost">Ver el sistema</a>
+                        </div>
+                        <div class="hero-stats boot d6">
+                            <span class="hs"><b data-count="873">0</b> Ejercicios</span>
+                            <span class="hs"><b data-count="6">0</b> Categorías</span>
+                            <span class="hs"><b>IA</b> en vivo</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel terminal (firma) -->
+                    <div class="terminal boot d3" aria-hidden="true">
+                        <div class="terminal-head">
+                            <span>OLYMPO // Pose Engine</span>
+                            <span>v0.9</span>
+                        </div>
+                        <div class="terminal-logo">
+                            <img src="assets/olympo-logo.png" alt="">
+                        </div>
+                        <div class="readout">
+                            <div class="row"><span class="k">Pose Engine</span><span class="v">● Online</span></div>
+                            <div class="row reps"><span class="k">Reps</span><span class="v"
+                                    id="term-reps">12</span></div>
+                            <div class="row">
+                                <span class="k">Conf</span>
+                                <span class="seg">
+                                    <i class="on" style="animation-delay:.9s"></i>
+                                    <i class="on" style="animation-delay:.95s"></i>
+                                    <i class="on" style="animation-delay:1s"></i>
+                                    <i class="on" style="animation-delay:1.05s"></i>
+                                    <i class="on" style="animation-delay:1.1s"></i>
+                                    <i class="on" style="animation-delay:1.15s"></i>
+                                    <i class="on" style="animation-delay:1.2s"></i>
+                                    <i class="on" style="animation-delay:1.25s"></i>
+                                    <i class="on" style="animation-delay:1.3s"></i>
+                                    <i class="on" style="animation-delay:1.35s"></i>
+                                    <i class="on" style="animation-delay:1.4s"></i>
+                                    <i></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- ===================== STATS ===================== -->
+        <section class="stats-band" aria-label="Cifras de OLYMPO">
+            <div class="stats-grid">
+                <div class="stat reveal"><div class="num"><span data-count="873">0</span></div><div class="lbl">Ejercicios</div></div>
+                <div class="stat reveal rd1"><div class="num"><span data-count="16">0</span></div><div class="lbl">Grupos musculares</div></div>
+                <div class="stat reveal rd2"><div class="num"><span data-count="6">0</span></div><div class="lbl">Categorías</div></div>
+                <div class="stat reveal rd3"><div class="num"><span data-count="100">0</span><span class="u">%</span></div><div class="lbl">Offline-first</div></div>
+            </div>
+        </section>
+
+        <!-- ===================== EL SISTEMA ===================== -->
+        <section class="section" id="sistema">
+            <div class="container">
+                <div class="head-block reveal">
+                    <span class="eyebrow">// El sistema</span>
+                    <h2 class="h2">Todo lo que necesitas<br>para entrenar en serio.</h2>
+                    <p class="lede">Seis módulos que funcionan como un solo tablero. Sin adornos suaves, sin fricción:
+                        registras, la app calcula, tú progresas.</p>
+                </div>
+
+                <div class="feature-grid reveal">
+                    <article class="fcard">
+                        <span class="tag">IA</span>
+                        <div class="ficon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12"/><path d="M16 10l6-3v10l-6-3"/><circle cx="8.5" cy="12" r="2.2"/></svg>
+                        </div>
+                        <h3>Conteo con IA</h3>
+                        <p>La cámara detecta tu pose con Google ML Kit y cuenta cada repetición en vivo, con feedback de
+                            técnica y nivel de confianza.</p>
+                    </article>
+                    <article class="fcard">
+                        <span class="tag">LIB</span>
+                        <div class="ficon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h0M7 12h0M17 8h0M17 12h0"/></svg>
+                        </div>
+                        <h3>873 ejercicios</h3>
+                        <p>Seis categorías y 16 grupos musculares, cada uno con imagen de referencia. Del press de banca
+                            al peso muerto rumano.</p>
+                    </article>
+                    <article class="fcard">
+                        <span class="tag">RUT</span>
+                        <div class="ficon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 16l2 2 3-3"/></svg>
+                        </div>
+                        <h3>Constructor de rutinas</h3>
+                        <p>Arma rutinas → días → ejercicios. Series, repeticiones y peso configurables por serie, en kg o
+                            lb.</p>
+                    </article>
+                    <article class="fcard">
+                        <span class="tag">REST</span>
+                        <div class="ficon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M12 5V3M9 3h6"/></svg>
+                        </div>
+                        <h3>Temporizadores de descanso</h3>
+                        <p>Descanso global o por ejercicio, con cuenta regresiva y avance automático a la siguiente
+                            serie.</p>
+                    </article>
+                    <article class="fcard">
+                        <span class="tag">SYNC</span>
+                        <div class="ficon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9M3 12a9 9 0 0 1 9-9"/><path d="M21 6v5h-5M3 18v-5h5"/></svg>
+                        </div>
+                        <h3>Nube + offline</h3>
+                        <p>Local primero, respaldo en la nube con Supabase. Entra con correo o Google y recupera tus
+                            rutinas en cualquier dispositivo.</p>
+                    </article>
+                    <article class="fcard">
+                        <span class="tag">UI</span>
+                        <div class="ficon" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none"/></svg>
+                        </div>
+                        <h3>Claro / oscuro</h3>
+                        <p>El sistema brutalista se adapta a modo claro y oscuro sin perder contraste ni carácter.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== IA SPOTLIGHT ===================== -->
+        <section class="section ia" id="ia">
+            <div class="container">
+                <div class="ia-grid">
+                    <div class="ia-copy reveal">
+                        <span class="eyebrow">// Motor de pose</span>
+                        <h2 class="h2">Cada repetición,<br>medida.</h2>
+                        <p class="lede">OLYMPO ubica los puntos clave de tu cuerpo —los <em>landmarks</em> de pose— y los
+                            pasa por un clasificador k-NN entrenado con el patrón de cada ejercicio. Cuando completas el
+                            rango de movimiento, suma la repetición. Sin pulsar nada.</p>
+                        <ul class="ia-points">
+                            <li><span class="mk">1</span> Detección en tiempo real con la cámara del teléfono.</li>
+                            <li><span class="mk">2</span> Cámara flotante (PiP) con zoom de 1x a 5x mientras entrenas.
+                            </li>
+                            <li><span class="mk">3</span> Conteo automático y suavizado para lecturas estables.</li>
+                        </ul>
+                        <span class="note-chip">● En expansión — nuevos ejercicios con IA en cada versión</span>
+                    </div>
+
+                    <!-- Mock de la app -->
+                    <div class="phone-wrap reveal rd1">
+                        <div class="phone" role="img"
+                            aria-label="Pantalla de OLYMPO durante una serie de sentadilla con barra: contador de repeticiones, confianza y cámara de detección de pose.">
+                            <div class="pbar"><span>Serie 2 / 4</span><span>00:00 / Activo</span></div>
+                            <div class="exercise">Sentadilla con barra</div>
+                            <div class="repbox">
+                                <div class="big">12</div>
+                                <div class="cap">Reps</div>
+                            </div>
+                            <div class="pconf">
+                                Conf 0.94
+                                <span class="seg" aria-hidden="true">
+                                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                                </span>
+                            </div>
+                            <div class="meta">
+                                <div class="m"><span>Peso</span><b>60 kg</b></div>
+                                <div class="m"><span>Objetivo</span><b>12</b></div>
+                            </div>
+                            <div class="pcta">Completar serie</div>
+
+                            <!-- PiP cámara con esqueleto de pose -->
+                            <div class="pip" aria-hidden="true">
+                                <span class="rec"><i></i>REC</span>
+                                <svg viewBox="0 0 92 116" width="92" height="116" fill="none" stroke="#c3f400"
+                                    stroke-width="2" stroke-linecap="round">
+                                    <circle cx="46" cy="26" r="8" fill="#0a0d03" />
+                                    <path d="M46 34 V64" />
+                                    <path d="M46 42 L30 52 M46 42 L62 52" />
+                                    <path d="M46 64 L34 92 L30 104 M46 64 L58 92 L62 104" />
+                                    <circle cx="30" cy="52" r="2.5" fill="#c3f400" stroke="none" />
+                                    <circle cx="62" cy="52" r="2.5" fill="#c3f400" stroke="none" />
+                                    <circle cx="34" cy="92" r="2.5" fill="#c3f400" stroke="none" />
+                                    <circle cx="58" cy="92" r="2.5" fill="#c3f400" stroke="none" />
+                                </svg>
+                                <span class="zoom">1.0x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== BIBLIOTECA ===================== -->
+        <section class="section" id="biblioteca">
+            <div class="container">
+                <div class="head-block reveal">
+                    <span class="eyebrow">// Biblioteca</span>
+                    <h2 class="h2">873 ejercicios.<br>Seis frentes.</h2>
+                    <p class="lede">Un catálogo pensado para cualquier plan de fuerza o hipertrofia, organizado por zona
+                        y grupo muscular.</p>
+                    <div class="chips">
+                        <span class="chip">Pierna <b>298</b></span>
+                        <span class="chip">Brazo <b>149</b></span>
+                        <span class="chip">Hombro <b>127</b></span>
+                        <span class="chip">Espalda <b>122</b></span>
+                        <span class="chip">Core <b>93</b></span>
+                        <span class="chip">Pecho <b>84</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marquee reveal" aria-label="Muestra de ejercicios del catálogo">
+                <div class="marquee-track">
+                    <!-- set 1 -->
+                    <figure class="ex"><img src="assets/exercises/bench_press_barbell.jpg" alt="Press de banca con barra"><figcaption class="cap">Press de banca</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/squat_barbell.jpg" alt="Sentadilla con barra"><figcaption class="cap">Sentadilla</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/deadlift_barbell.jpg" alt="Peso muerto con barra"><figcaption class="cap">Peso muerto</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/military_press.jpg" alt="Press militar"><figcaption class="cap">Press militar</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/pullups.jpg" alt="Dominadas"><figcaption class="cap">Dominadas</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/lat_pulldown_wide.jpg" alt="Jalón al pecho abierto"><figcaption class="cap">Jalón al pecho</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/romanian_deadlift.jpg" alt="Peso muerto rumano"><figcaption class="cap">Peso muerto rumano</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/barbell_curl.jpg" alt="Curl con barra"><figcaption class="cap">Curl con barra</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/lateral_raise.jpg" alt="Elevaciones laterales"><figcaption class="cap">Elevación lateral</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/arnold_press.jpg" alt="Press Arnold"><figcaption class="cap">Press Arnold</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/incline_press_dumbbell.jpg" alt="Press inclinado con mancuernas"><figcaption class="cap">Press inclinado</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/hammer_curl.jpg" alt="Curl martillo"><figcaption class="cap">Curl martillo</figcaption></figure>
+                    <!-- set 2 (loop) -->
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/bench_press_barbell.jpg" alt=""><figcaption class="cap">Press de banca</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/squat_barbell.jpg" alt=""><figcaption class="cap">Sentadilla</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/deadlift_barbell.jpg" alt=""><figcaption class="cap">Peso muerto</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/military_press.jpg" alt=""><figcaption class="cap">Press militar</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/pullups.jpg" alt=""><figcaption class="cap">Dominadas</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/lat_pulldown_wide.jpg" alt=""><figcaption class="cap">Jalón al pecho</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/romanian_deadlift.jpg" alt=""><figcaption class="cap">Peso muerto rumano</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/barbell_curl.jpg" alt=""><figcaption class="cap">Curl con barra</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/lateral_raise.jpg" alt=""><figcaption class="cap">Elevación lateral</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/arnold_press.jpg" alt=""><figcaption class="cap">Press Arnold</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/incline_press_dumbbell.jpg" alt=""><figcaption class="cap">Press inclinado</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/hammer_curl.jpg" alt=""><figcaption class="cap">Curl martillo</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ROADMAP ===================== -->
+        <section class="section roadmap" id="roadmap">
+            <div class="container">
+                <div class="head-block reveal">
+                    <span class="eyebrow">// Roadmap</span>
+                    <h2 class="h2">Próximamente<br>en el sistema.</h2>
+                    <p class="lede">OLYMPO está en beta. Esto es lo que viene — construido sobre los datos que ya
+                        registras en cada sesión.</p>
+                </div>
+
+                <div class="timeline reveal">
+                    <div class="node">
+                        <div class="knob" aria-hidden="true"></div>
+                        <div class="step">Siguiente</div>
+                        <h3>Analítica de progreso</h3>
+                        <p>Gráficas de tu rendimiento sesión a sesión, por ejercicio.</p>
+                    </div>
+                    <div class="node">
+                        <div class="knob" aria-hidden="true"></div>
+                        <div class="step">Planeado</div>
+                        <h3>Récords personales</h3>
+                        <p>Tus PR por ejercicio, detectados automáticamente.</p>
+                    </div>
+                    <div class="node">
+                        <div class="knob" aria-hidden="true"></div>
+                        <div class="step">Planeado</div>
+                        <h3>Volumen por músculo</h3>
+                        <p>Cuánto trabajas cada grupo muscular a lo largo del tiempo.</p>
+                    </div>
+                    <div class="node">
+                        <div class="knob" aria-hidden="true"></div>
+                        <div class="step">Explorando</div>
+                        <h3>Más IA</h3>
+                        <p>Conteo con pose para más ejercicios del catálogo.</p>
+                    </div>
+                    <div class="node">
+                        <div class="knob" aria-hidden="true"></div>
+                        <div class="step">Explorando</div>
+                        <h3>Coach de voz</h3>
+                        <p>Indicaciones por audio (TTS) durante la sesión.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ACCESO / WAITLIST ===================== -->
+        <section class="section" id="acceso">
+            <div class="container">
+                <div class="access-panel reveal">
+                    <div class="access-copy">
+                        <span class="eyebrow">// Acceso</span>
+                        <h2 class="h2">Únete a la beta.</h2>
+                        <p class="lede">Plazas limitadas. Deja tu correo y te avisamos en cuanto OLYMPO abra el acceso
+                            anticipado.</p>
+                    </div>
+
+                    <div>
+                        <form class="wl-form" id="waitlist-form" novalidate>
+                            <label for="wl-email">Tu correo</label>
+                            <input type="email" id="wl-email" name="email" inputmode="email" autocomplete="email"
+                                placeholder="nombre@correo.com" required aria-describedby="wl-msg">
+                            <button type="submit" class="btn">Solicitar acceso</button>
+                            <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+                            <p class="wl-fine">Sin spam. Solo el aviso de lanzamiento.</p>
+                        </form>
+
+                        <div class="wl-success is-hidden" id="wl-success" tabindex="-1">
+                            <div class="ok">Estás en la lista</div>
+                            <p>Te escribiremos a <strong id="wl-success-email"></strong> en cuanto tu acceso esté listo.
+                                Prepárate para entrenar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a class="brand" href="#top" aria-label="OLYMPO — inicio">
+                    <img src="assets/olympo-logo.png" alt="Logo OLYMPO">
+                    <span class="word">OLYMPO</span>
+                </a>
+                <nav class="footer-nav" aria-label="Pie de página">
+                    <a href="#sistema">Sistema</a>
+                    <a href="#ia">Motor de pose</a>
+                    <a href="#biblioteca">Biblioteca</a>
+                    <a href="#roadmap">Roadmap</a>
+                    <a href="#acceso">Acceso beta</a>
+                </nav>
+            </div>
+            <div class="footer-bar">
+                <span class="tagline">OLYMPO Cyber-Systems // Gateway Secure Protocol</span>
+                <span>v0.9 · Beta &nbsp;·&nbsp; © 2026 OLYMPO</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* ---- Conteo ascendente ---- */
+            function fmt(n) { return n.toLocaleString('es'); }
+            function countUp(el) {
+                if (el.dataset.done) return;
+                el.dataset.done = '1';
+                var target = parseFloat(el.dataset.count);
+                if (reduce) { el.textContent = fmt(target); return; }
+                var dur = 1400, start = performance.now();
+                function tick(now) {
+                    var p = Math.min((now - start) / dur, 1);
+                    var eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = fmt(Math.round(target * eased));
+                    if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
+                }
+                requestAnimationFrame(tick);
+            }
+
+            /* ---- Reveal + disparo de contadores ---- */
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    e.target.classList.add('is-visible');
+                    if (e.target.hasAttribute('data-count')) countUp(e.target);
+                    var inner = e.target.querySelectorAll ? e.target.querySelectorAll('[data-count]') : [];
+                    for (var i = 0; i < inner.length; i++) countUp(inner[i]);
+                    io.unobserve(e.target);
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+
+            document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+            document.querySelectorAll('[data-count]').forEach(function (el) {
+                if (!el.closest('.reveal')) io.observe(el);
+            });
+
+            /* ---- Parallax del fondo del hero ---- */
+            if (!reduce) {
+                var bg = document.querySelector('.hero-bg svg');
+                if (bg) {
+                    var ticking = false;
+                    window.addEventListener('scroll', function () {
+                        if (ticking) return;
+                        ticking = true;
+                        requestAnimationFrame(function () {
+                            var y = window.scrollY;
+                            if (y < 900) bg.style.transform = 'translate3d(0,' + (y * 0.12) + 'px,0)';
+                            ticking = false;
+                        });
+                    }, { passive: true });
+                }
+            }
+
+            /* ============================================================
+               WAITLIST
+               ------------------------------------------------------------
+               submitWaitlist(email): PUNTO DE INTEGRACIÓN DE BACKEND.
+               Hoy resuelve del lado del cliente (muestra éxito) SIN persistir.
+               Para guardar los correos de verdad, crea una tabla `waitlist`
+               en Supabase con una policy RLS de INSERT público y descomenta
+               el bloque de abajo (reusa el mismo proyecto que las páginas de
+               Pagina/). Alternativa: apuntar a Formspree u otro endpoint.
+               ============================================================ */
+            function submitWaitlist(email) {
+                // --- Supabase (descomentar tras crear la tabla `waitlist`) ---
+                // var SUPABASE_URL = 'https://tuzsmkhqxcoamfjxqrpi.supabase.co';
+                // var SUPABASE_ANON_KEY = 'sb_publishable_6h45wL9-0iJIoQoNzTqAGg_JdY9XmCF';
+                // return fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //         'apikey': SUPABASE_ANON_KEY,
+                //         'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+                //         'Prefer': 'return=minimal'
+                //     },
+                //     body: JSON.stringify({ email: email })
+                // }).then(function (r) { if (!r.ok) throw new Error('No se pudo registrar tu correo. Inténtalo de nuevo.'); });
+
+                // Sin backend conectado: simulamos éxito.
+                return new Promise(function (res) { setTimeout(res, 450); });
+            }
+
+            var form = document.getElementById('waitlist-form');
+            var emailInput = document.getElementById('wl-email');
+            var msg = document.getElementById('wl-msg');
+            var success = document.getElementById('wl-success');
+            var successEmail = document.getElementById('wl-success-email');
+            var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                msg.textContent = '';
+                msg.className = 'wl-msg';
+                var email = emailInput.value.trim();
+                if (!EMAIL_RE.test(email)) {
+                    msg.textContent = 'Ingresa un correo válido.';
+                    msg.className = 'wl-msg is-error';
+                    emailInput.focus();
+                    return;
+                }
+                var btn = form.querySelector('button');
+                var orig = btn.textContent;
+                btn.disabled = true;
+                btn.textContent = 'Enviando...';
+                submitWaitlist(email).then(function () {
+                    successEmail.textContent = email;
+                    form.classList.add('is-hidden');
+                    success.classList.remove('is-hidden');
+                    success.focus();
+                }).catch(function (err) {
+                    msg.textContent = (err && err.message) || 'Algo salió mal. Inténtalo de nuevo.';
+                    msg.className = 'wl-msg is-error';
+                    btn.disabled = false;
+                    btn.textContent = orig;
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
