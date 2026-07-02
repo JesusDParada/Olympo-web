@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, 'js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OLYMPO — Entrenador biométrico con IA</title>
     <meta name="description"
@@ -304,6 +305,42 @@
             border-radius: 50%;
             box-shadow: 0 0 8px var(--lime);
             animation: blink 2s ease-in-out infinite;
+        }
+
+        /* Selector de idioma */
+        .lang {
+            display: inline-flex;
+            border: 1px solid var(--outline);
+            flex: none;
+        }
+
+        .lang button {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            font-family: var(--display);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 11px;
+            cursor: pointer;
+            transition: background-color .15s ease, color .15s ease;
+        }
+
+        .lang button + button {
+            border-left: 1px solid var(--outline);
+        }
+
+        .lang button[aria-pressed="true"] {
+            background: var(--lime);
+            color: var(--surface);
+        }
+
+        .lang button:not([aria-pressed="true"]):hover {
+            color: var(--on);
         }
 
         /* ============================================================
@@ -1261,14 +1298,14 @@
         .hero h1 .l1 { animation-delay: .22s; }
         .hero h1 .l2 { animation-delay: .38s; }
 
-        /* Reveal por scroll */
-        .reveal {
+        /* Reveal por scroll (solo si hay JS; sin JS todo es visible) */
+        .js .reveal {
             opacity: 0;
             transform: translateY(28px);
             transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
         }
 
-        .reveal.is-visible {
+        .js .reveal.is-visible {
             opacity: 1;
             transform: none;
         }
@@ -1312,6 +1349,7 @@
         .cta-short { display: none; }
 
         @media (max-width: 720px) {
+            .hud .container { gap: 16px; }
             .hud-nav, .status { display: none; }
             .hud-cta .cta-full { display: none; }
             .hud-cta .cta-short { display: inline; }
@@ -1321,6 +1359,7 @@
         }
 
         @media (max-width: 520px) {
+            .hud .brand .word { display: none; }
             .feature-grid { grid-template-columns: 1fr; }
             .hero-cta .btn { width: 100%; justify-content: center; }
             .footer-bar { flex-direction: column; align-items: flex-start; }
@@ -1357,14 +1396,18 @@
                 <span class="word">OLYMPO</span>
             </a>
             <nav class="hud-nav" aria-label="Secciones">
-                <a href="#sistema">Sistema</a>
-                <a href="#ia">IA</a>
-                <a href="#biblioteca">Biblioteca</a>
-                <a href="#roadmap">Roadmap</a>
+                <a href="#sistema" data-i18n="nav_system">Sistema</a>
+                <a href="#ia" data-i18n="nav_ai">IA</a>
+                <a href="#biblioteca" data-i18n="nav_library">Biblioteca</a>
+                <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
             </nav>
             <span class="status"><span class="dot"></span> Beta // System Online</span>
-            <a href="#acceso" class="btn small hud-cta"><span class="cta-full">Solicitar acceso</span><span
-                    class="cta-short">Acceso</span></a>
+            <div class="lang" role="group" aria-label="Idioma / Language">
+                <button type="button" data-lang="es" aria-pressed="true">ES</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <a href="#acceso" class="btn small hud-cta"><span class="cta-full" data-i18n="cta_request">Solicitar
+                    acceso</span><span class="cta-short" data-i18n="cta_access">Acceso</span></a>
         </div>
     </header>
 
@@ -1395,22 +1438,22 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <span class="eyebrow boot d1">// Entrenador biométrico · Beta v0.9</span>
+                        <span class="eyebrow boot d1" data-i18n="hero_eyebrow">// Entrenador biométrico · Beta v0.9</span>
                         <h1>
-                            <span class="line"><span class="l1 clip-in">La IA cuenta.</span></span>
-                            <span class="line"><span class="l2 clip-in lime">Tú levantas.</span></span>
+                            <span class="line"><span class="l1 clip-in" data-i18n="hero_l1">La IA cuenta.</span></span>
+                            <span class="line"><span class="l2 clip-in lime" data-i18n="hero_l2">Tú levantas.</span></span>
                         </h1>
-                        <p class="hero-sub boot d4">OLYMPO es un entrenador de fuerza con detección de pose en tiempo
+                        <p class="hero-sub boot d4" data-i18n="hero_sub">OLYMPO es un entrenador de fuerza con detección de pose en tiempo
                             real. Cuenta tus repeticiones con la cámara, arma rutinas a tu medida sobre 873 ejercicios y
                             sincroniza cada sesión en la nube.</p>
                         <div class="hero-cta boot d5">
-                            <a href="#acceso" class="btn">Solicitar acceso</a>
-                            <a href="#sistema" class="btn ghost">Ver el sistema</a>
+                            <a href="#acceso" class="btn" data-i18n="cta_request">Solicitar acceso</a>
+                            <a href="#sistema" class="btn ghost" data-i18n="cta_see">Ver el sistema</a>
                         </div>
                         <div class="hero-stats boot d6">
-                            <span class="hs"><b data-count="873">0</b> Ejercicios</span>
-                            <span class="hs"><b data-count="6">0</b> Categorías</span>
-                            <span class="hs"><b>IA</b> en vivo</span>
+                            <span class="hs"><b data-count="873">0</b> <span data-i18n="hs_exercises">Ejercicios</span></span>
+                            <span class="hs"><b data-count="6">0</b> <span data-i18n="hs_categories">Categorías</span></span>
+                            <span class="hs" data-i18n="hs_live"><b>IA</b> en vivo</span>
                         </div>
                     </div>
 
@@ -1455,10 +1498,10 @@
         <!-- ===================== STATS ===================== -->
         <section class="stats-band" aria-label="Cifras de OLYMPO">
             <div class="stats-grid">
-                <div class="stat reveal"><div class="num"><span data-count="873">0</span></div><div class="lbl">Ejercicios</div></div>
-                <div class="stat reveal rd1"><div class="num"><span data-count="16">0</span></div><div class="lbl">Grupos musculares</div></div>
-                <div class="stat reveal rd2"><div class="num"><span data-count="6">0</span></div><div class="lbl">Categorías</div></div>
-                <div class="stat reveal rd3"><div class="num"><span data-count="100">0</span><span class="u">%</span></div><div class="lbl">Offline-first</div></div>
+                <div class="stat reveal"><div class="num"><span data-count="873">0</span></div><div class="lbl" data-i18n="st_exercises">Ejercicios</div></div>
+                <div class="stat reveal rd1"><div class="num"><span data-count="16">0</span></div><div class="lbl" data-i18n="st_muscles">Grupos musculares</div></div>
+                <div class="stat reveal rd2"><div class="num"><span data-count="6">0</span></div><div class="lbl" data-i18n="st_categories">Categorías</div></div>
+                <div class="stat reveal rd3"><div class="num"><span data-count="100">0</span><span class="u">%</span></div><div class="lbl" data-i18n="st_offline">Offline-first</div></div>
             </div>
         </section>
 
@@ -1466,20 +1509,20 @@
         <section class="section" id="sistema">
             <div class="container">
                 <div class="head-block reveal">
-                    <span class="eyebrow">// El sistema</span>
-                    <h2 class="h2">Todo lo que necesitas<br>para entrenar en serio.</h2>
-                    <p class="lede">Seis módulos que funcionan como un solo tablero. Sin adornos suaves, sin fricción:
+                    <span class="eyebrow" data-i18n="sys_eyebrow">// El sistema</span>
+                    <h2 class="h2" data-i18n="sys_h2">Todo lo que necesitas<br>para entrenar en serio.</h2>
+                    <p class="lede" data-i18n="sys_lede">Seis módulos que funcionan como un solo tablero. Sin adornos suaves, sin fricción:
                         registras, la app calcula, tú progresas.</p>
                 </div>
 
                 <div class="feature-grid reveal">
                     <article class="fcard">
-                        <span class="tag">IA</span>
+                        <span class="tag" data-i18n="tag_ai">IA</span>
                         <div class="ficon" aria-hidden="true">
                             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12"/><path d="M16 10l6-3v10l-6-3"/><circle cx="8.5" cy="12" r="2.2"/></svg>
                         </div>
-                        <h3>Conteo con IA</h3>
-                        <p>La cámara detecta tu pose con Google ML Kit y cuenta cada repetición en vivo, con feedback de
+                        <h3 data-i18n="f_ai_h">Conteo con IA</h3>
+                        <p data-i18n="f_ai_p">La cámara detecta tu pose con Google ML Kit y cuenta cada repetición en vivo, con feedback de
                             técnica y nivel de confianza.</p>
                     </article>
                     <article class="fcard">
@@ -1487,17 +1530,17 @@
                         <div class="ficon" aria-hidden="true">
                             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/><path d="M7 8h0M7 12h0M17 8h0M17 12h0"/></svg>
                         </div>
-                        <h3>873 ejercicios</h3>
-                        <p>Seis categorías y 16 grupos musculares, cada uno con imagen de referencia. Del press de banca
+                        <h3 data-i18n="f_lib_h">873 ejercicios</h3>
+                        <p data-i18n="f_lib_p">Seis categorías y 16 grupos musculares, cada uno con imagen de referencia. Del press de banca
                             al peso muerto rumano.</p>
                     </article>
                     <article class="fcard">
-                        <span class="tag">RUT</span>
+                        <span class="tag" data-i18n="tag_rut">RUT</span>
                         <div class="ficon" aria-hidden="true">
                             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 16l2 2 3-3"/></svg>
                         </div>
-                        <h3>Constructor de rutinas</h3>
-                        <p>Arma rutinas → días → ejercicios. Series, repeticiones y peso configurables por serie, en kg o
+                        <h3 data-i18n="f_rut_h">Constructor de rutinas</h3>
+                        <p data-i18n="f_rut_p">Arma rutinas → días → ejercicios. Series, repeticiones y peso configurables por serie, en kg o
                             lb.</p>
                     </article>
                     <article class="fcard">
@@ -1505,8 +1548,8 @@
                         <div class="ficon" aria-hidden="true">
                             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M12 5V3M9 3h6"/></svg>
                         </div>
-                        <h3>Temporizadores de descanso</h3>
-                        <p>Descanso global o por ejercicio, con cuenta regresiva y avance automático a la siguiente
+                        <h3 data-i18n="f_rest_h">Temporizadores de descanso</h3>
+                        <p data-i18n="f_rest_p">Descanso global o por ejercicio, con cuenta regresiva y avance automático a la siguiente
                             serie.</p>
                     </article>
                     <article class="fcard">
@@ -1514,8 +1557,8 @@
                         <div class="ficon" aria-hidden="true">
                             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9M3 12a9 9 0 0 1 9-9"/><path d="M21 6v5h-5M3 18v-5h5"/></svg>
                         </div>
-                        <h3>Nube + offline</h3>
-                        <p>Local primero, respaldo en la nube con Supabase. Entra con correo o Google y recupera tus
+                        <h3 data-i18n="f_sync_h">Nube + offline</h3>
+                        <p data-i18n="f_sync_p">Local primero, respaldo en la nube con Supabase. Entra con correo o Google y recupera tus
                             rutinas en cualquier dispositivo.</p>
                     </article>
                     <article class="fcard">
@@ -1523,8 +1566,8 @@
                         <div class="ficon" aria-hidden="true">
                             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none"/></svg>
                         </div>
-                        <h3>Claro / oscuro</h3>
-                        <p>El sistema brutalista se adapta a modo claro y oscuro sin perder contraste ni carácter.</p>
+                        <h3 data-i18n="f_ui_h">Claro / oscuro</h3>
+                        <p data-i18n="f_ui_p">El sistema brutalista se adapta a modo claro y oscuro sin perder contraste ni carácter.</p>
                     </article>
                 </div>
             </div>
@@ -1535,29 +1578,29 @@
             <div class="container">
                 <div class="ia-grid">
                     <div class="ia-copy reveal">
-                        <span class="eyebrow">// Motor de pose</span>
-                        <h2 class="h2">Cada repetición,<br>medida.</h2>
-                        <p class="lede">OLYMPO ubica los puntos clave de tu cuerpo —los <em>landmarks</em> de pose— y los
+                        <span class="eyebrow" data-i18n="ia_eyebrow">// Motor de pose</span>
+                        <h2 class="h2" data-i18n="ia_h2">Cada repetición,<br>medida.</h2>
+                        <p class="lede" data-i18n="ia_lede">OLYMPO ubica los puntos clave de tu cuerpo —los <em>landmarks</em> de pose— y los
                             pasa por un clasificador k-NN entrenado con el patrón de cada ejercicio. Cuando completas el
                             rango de movimiento, suma la repetición. Sin pulsar nada.</p>
                         <ul class="ia-points">
-                            <li><span class="mk">1</span> Detección en tiempo real con la cámara del teléfono.</li>
-                            <li><span class="mk">2</span> Cámara flotante (PiP) con zoom de 1x a 5x mientras entrenas.
+                            <li><span class="mk">1</span> <span data-i18n="ia_p1">Detección en tiempo real con la cámara del teléfono.</span></li>
+                            <li><span class="mk">2</span> <span data-i18n="ia_p2">Cámara flotante (PiP) con zoom de 1x a 5x mientras entrenas.</span>
                             </li>
-                            <li><span class="mk">3</span> Conteo automático y suavizado para lecturas estables.</li>
+                            <li><span class="mk">3</span> <span data-i18n="ia_p3">Conteo automático y suavizado para lecturas estables.</span></li>
                         </ul>
-                        <span class="note-chip">● En expansión — nuevos ejercicios con IA en cada versión</span>
+                        <span class="note-chip" data-i18n="ia_note">● En expansión — nuevos ejercicios con IA en cada versión</span>
                     </div>
 
                     <!-- Mock de la app -->
                     <div class="phone-wrap reveal rd1">
-                        <div class="phone" role="img"
+                        <div class="phone" role="img" data-i18n-aria="ph_aria"
                             aria-label="Pantalla de OLYMPO durante una serie de sentadilla con barra: contador de repeticiones, confianza y cámara de detección de pose.">
-                            <div class="pbar"><span>Serie 2 / 4</span><span>00:00 / Activo</span></div>
-                            <div class="exercise">Sentadilla con barra</div>
+                            <div class="pbar"><span data-i18n="ph_set">Serie 2 / 4</span><span data-i18n="ph_active">00:00 / Activo</span></div>
+                            <div class="exercise" data-i18n="ph_exercise">Sentadilla con barra</div>
                             <div class="repbox">
                                 <div class="big">12</div>
-                                <div class="cap">Reps</div>
+                                <div class="cap" data-i18n="ph_reps">Reps</div>
                             </div>
                             <div class="pconf">
                                 Conf 0.94
@@ -1566,10 +1609,10 @@
                                 </span>
                             </div>
                             <div class="meta">
-                                <div class="m"><span>Peso</span><b>60 kg</b></div>
-                                <div class="m"><span>Objetivo</span><b>12</b></div>
+                                <div class="m"><span data-i18n="ph_weight">Peso</span><b>60 kg</b></div>
+                                <div class="m"><span data-i18n="ph_target">Objetivo</span><b>12</b></div>
                             </div>
-                            <div class="pcta">Completar serie</div>
+                            <div class="pcta" data-i18n="ph_complete">Completar serie</div>
 
                             <!-- PiP cámara con esqueleto de pose -->
                             <div class="pip" aria-hidden="true">
@@ -1597,17 +1640,17 @@
         <section class="section" id="biblioteca">
             <div class="container">
                 <div class="head-block reveal">
-                    <span class="eyebrow">// Biblioteca</span>
-                    <h2 class="h2">873 ejercicios.<br>Seis frentes.</h2>
-                    <p class="lede">Un catálogo pensado para cualquier plan de fuerza o hipertrofia, organizado por zona
+                    <span class="eyebrow" data-i18n="lib_eyebrow">// Biblioteca</span>
+                    <h2 class="h2" data-i18n="lib_h2">873 ejercicios.<br>Seis frentes.</h2>
+                    <p class="lede" data-i18n="lib_lede">Un catálogo pensado para cualquier plan de fuerza o hipertrofia, organizado por zona
                         y grupo muscular.</p>
                     <div class="chips">
-                        <span class="chip">Pierna <b>298</b></span>
-                        <span class="chip">Brazo <b>149</b></span>
-                        <span class="chip">Hombro <b>127</b></span>
-                        <span class="chip">Espalda <b>122</b></span>
-                        <span class="chip">Core <b>93</b></span>
-                        <span class="chip">Pecho <b>84</b></span>
+                        <span class="chip" data-i18n="chip_legs">Pierna <b>298</b></span>
+                        <span class="chip" data-i18n="chip_arms">Brazo <b>149</b></span>
+                        <span class="chip" data-i18n="chip_shoulders">Hombro <b>127</b></span>
+                        <span class="chip" data-i18n="chip_back">Espalda <b>122</b></span>
+                        <span class="chip" data-i18n="chip_core">Core <b>93</b></span>
+                        <span class="chip" data-i18n="chip_chest">Pecho <b>84</b></span>
                     </div>
                 </div>
             </div>
@@ -1615,31 +1658,31 @@
             <div class="marquee reveal" aria-label="Muestra de ejercicios del catálogo">
                 <div class="marquee-track">
                     <!-- set 1 -->
-                    <figure class="ex"><img src="assets/exercises/bench_press_barbell.jpg" alt="Press de banca con barra"><figcaption class="cap">Press de banca</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/squat_barbell.jpg" alt="Sentadilla con barra"><figcaption class="cap">Sentadilla</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/deadlift_barbell.jpg" alt="Peso muerto con barra"><figcaption class="cap">Peso muerto</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/military_press.jpg" alt="Press militar"><figcaption class="cap">Press militar</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/pullups.jpg" alt="Dominadas"><figcaption class="cap">Dominadas</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/lat_pulldown_wide.jpg" alt="Jalón al pecho abierto"><figcaption class="cap">Jalón al pecho</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/romanian_deadlift.jpg" alt="Peso muerto rumano"><figcaption class="cap">Peso muerto rumano</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/barbell_curl.jpg" alt="Curl con barra"><figcaption class="cap">Curl con barra</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/lateral_raise.jpg" alt="Elevaciones laterales"><figcaption class="cap">Elevación lateral</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/arnold_press.jpg" alt="Press Arnold"><figcaption class="cap">Press Arnold</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/incline_press_dumbbell.jpg" alt="Press inclinado con mancuernas"><figcaption class="cap">Press inclinado</figcaption></figure>
-                    <figure class="ex"><img src="assets/exercises/hammer_curl.jpg" alt="Curl martillo"><figcaption class="cap">Curl martillo</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/bench_press_barbell.jpg" alt="Press de banca con barra"><figcaption class="cap" data-i18n="cap_bench">Press de banca</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/squat_barbell.jpg" alt="Sentadilla con barra"><figcaption class="cap" data-i18n="cap_squat">Sentadilla</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/deadlift_barbell.jpg" alt="Peso muerto con barra"><figcaption class="cap" data-i18n="cap_deadlift">Peso muerto</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/military_press.jpg" alt="Press militar"><figcaption class="cap" data-i18n="cap_military">Press militar</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/pullups.jpg" alt="Dominadas"><figcaption class="cap" data-i18n="cap_pullups">Dominadas</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/lat_pulldown_wide.jpg" alt="Jalón al pecho abierto"><figcaption class="cap" data-i18n="cap_latpull">Jalón al pecho</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/romanian_deadlift.jpg" alt="Peso muerto rumano"><figcaption class="cap" data-i18n="cap_rdl">Peso muerto rumano</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/barbell_curl.jpg" alt="Curl con barra"><figcaption class="cap" data-i18n="cap_curl">Curl con barra</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/lateral_raise.jpg" alt="Elevaciones laterales"><figcaption class="cap" data-i18n="cap_lateral">Elevación lateral</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/arnold_press.jpg" alt="Press Arnold"><figcaption class="cap" data-i18n="cap_arnold">Press Arnold</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/incline_press_dumbbell.jpg" alt="Press inclinado con mancuernas"><figcaption class="cap" data-i18n="cap_incline">Press inclinado</figcaption></figure>
+                    <figure class="ex"><img src="assets/exercises/hammer_curl.jpg" alt="Curl martillo"><figcaption class="cap" data-i18n="cap_hammer">Curl martillo</figcaption></figure>
                     <!-- set 2 (loop) -->
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/bench_press_barbell.jpg" alt=""><figcaption class="cap">Press de banca</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/squat_barbell.jpg" alt=""><figcaption class="cap">Sentadilla</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/deadlift_barbell.jpg" alt=""><figcaption class="cap">Peso muerto</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/military_press.jpg" alt=""><figcaption class="cap">Press militar</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/pullups.jpg" alt=""><figcaption class="cap">Dominadas</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/lat_pulldown_wide.jpg" alt=""><figcaption class="cap">Jalón al pecho</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/romanian_deadlift.jpg" alt=""><figcaption class="cap">Peso muerto rumano</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/barbell_curl.jpg" alt=""><figcaption class="cap">Curl con barra</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/lateral_raise.jpg" alt=""><figcaption class="cap">Elevación lateral</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/arnold_press.jpg" alt=""><figcaption class="cap">Press Arnold</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/incline_press_dumbbell.jpg" alt=""><figcaption class="cap">Press inclinado</figcaption></figure>
-                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/hammer_curl.jpg" alt=""><figcaption class="cap">Curl martillo</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/bench_press_barbell.jpg" alt=""><figcaption class="cap" data-i18n="cap_bench">Press de banca</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/squat_barbell.jpg" alt=""><figcaption class="cap" data-i18n="cap_squat">Sentadilla</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/deadlift_barbell.jpg" alt=""><figcaption class="cap" data-i18n="cap_deadlift">Peso muerto</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/military_press.jpg" alt=""><figcaption class="cap" data-i18n="cap_military">Press militar</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/pullups.jpg" alt=""><figcaption class="cap" data-i18n="cap_pullups">Dominadas</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/lat_pulldown_wide.jpg" alt=""><figcaption class="cap" data-i18n="cap_latpull">Jalón al pecho</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/romanian_deadlift.jpg" alt=""><figcaption class="cap" data-i18n="cap_rdl">Peso muerto rumano</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/barbell_curl.jpg" alt=""><figcaption class="cap" data-i18n="cap_curl">Curl con barra</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/lateral_raise.jpg" alt=""><figcaption class="cap" data-i18n="cap_lateral">Elevación lateral</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/arnold_press.jpg" alt=""><figcaption class="cap" data-i18n="cap_arnold">Press Arnold</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/incline_press_dumbbell.jpg" alt=""><figcaption class="cap" data-i18n="cap_incline">Press inclinado</figcaption></figure>
+                    <figure class="ex" aria-hidden="true"><img src="assets/exercises/hammer_curl.jpg" alt=""><figcaption class="cap" data-i18n="cap_hammer">Curl martillo</figcaption></figure>
                 </div>
             </div>
         </section>
@@ -1648,42 +1691,42 @@
         <section class="section roadmap" id="roadmap">
             <div class="container">
                 <div class="head-block reveal">
-                    <span class="eyebrow">// Roadmap</span>
-                    <h2 class="h2">Próximamente<br>en el sistema.</h2>
-                    <p class="lede">OLYMPO está en beta. Esto es lo que viene — construido sobre los datos que ya
+                    <span class="eyebrow" data-i18n="rm_eyebrow">// Roadmap</span>
+                    <h2 class="h2" data-i18n="rm_h2">Próximamente<br>en el sistema.</h2>
+                    <p class="lede" data-i18n="rm_lede">OLYMPO está en beta. Esto es lo que viene — construido sobre los datos que ya
                         registras en cada sesión.</p>
                 </div>
 
                 <div class="timeline reveal">
                     <div class="node">
                         <div class="knob" aria-hidden="true"></div>
-                        <div class="step">Siguiente</div>
-                        <h3>Analítica de progreso</h3>
-                        <p>Gráficas de tu rendimiento sesión a sesión, por ejercicio.</p>
+                        <div class="step" data-i18n="rm_next">Siguiente</div>
+                        <h3 data-i18n="n1_h">Analítica de progreso</h3>
+                        <p data-i18n="n1_p">Gráficas de tu rendimiento sesión a sesión, por ejercicio.</p>
                     </div>
                     <div class="node">
                         <div class="knob" aria-hidden="true"></div>
-                        <div class="step">Planeado</div>
-                        <h3>Récords personales</h3>
-                        <p>Tus PR por ejercicio, detectados automáticamente.</p>
+                        <div class="step" data-i18n="rm_planned">Planeado</div>
+                        <h3 data-i18n="n2_h">Récords personales</h3>
+                        <p data-i18n="n2_p">Tus PR por ejercicio, detectados automáticamente.</p>
                     </div>
                     <div class="node">
                         <div class="knob" aria-hidden="true"></div>
-                        <div class="step">Planeado</div>
-                        <h3>Volumen por músculo</h3>
-                        <p>Cuánto trabajas cada grupo muscular a lo largo del tiempo.</p>
+                        <div class="step" data-i18n="rm_planned">Planeado</div>
+                        <h3 data-i18n="n3_h">Volumen por músculo</h3>
+                        <p data-i18n="n3_p">Cuánto trabajas cada grupo muscular a lo largo del tiempo.</p>
                     </div>
                     <div class="node">
                         <div class="knob" aria-hidden="true"></div>
-                        <div class="step">Explorando</div>
-                        <h3>Más IA</h3>
-                        <p>Conteo con pose para más ejercicios del catálogo.</p>
+                        <div class="step" data-i18n="rm_exploring">Explorando</div>
+                        <h3 data-i18n="n4_h">Más IA</h3>
+                        <p data-i18n="n4_p">Conteo con pose para más ejercicios del catálogo.</p>
                     </div>
                     <div class="node">
                         <div class="knob" aria-hidden="true"></div>
-                        <div class="step">Explorando</div>
-                        <h3>Coach de voz</h3>
-                        <p>Indicaciones por audio (TTS) durante la sesión.</p>
+                        <div class="step" data-i18n="rm_exploring">Explorando</div>
+                        <h3 data-i18n="n5_h">Coach de voz</h3>
+                        <p data-i18n="n5_p">Indicaciones por audio (TTS) durante la sesión.</p>
                     </div>
                 </div>
             </div>
@@ -1694,25 +1737,26 @@
             <div class="container">
                 <div class="access-panel reveal">
                     <div class="access-copy">
-                        <span class="eyebrow">// Acceso</span>
-                        <h2 class="h2">Únete a la beta.</h2>
-                        <p class="lede">Plazas limitadas. Deja tu correo y te avisamos en cuanto OLYMPO abra el acceso
+                        <span class="eyebrow" data-i18n="acc_eyebrow">// Acceso</span>
+                        <h2 class="h2" data-i18n="acc_h2">Únete a la beta.</h2>
+                        <p class="lede" data-i18n="acc_lede">Plazas limitadas. Deja tu correo y te avisamos en cuanto OLYMPO abra el acceso
                             anticipado.</p>
                     </div>
 
                     <div>
                         <form class="wl-form" id="waitlist-form" novalidate>
-                            <label for="wl-email">Tu correo</label>
+                            <label for="wl-email" data-i18n="wl_label">Tu correo</label>
                             <input type="email" id="wl-email" name="email" inputmode="email" autocomplete="email"
-                                placeholder="nombre@correo.com" required aria-describedby="wl-msg">
-                            <button type="submit" class="btn">Solicitar acceso</button>
+                                placeholder="nombre@correo.com" data-i18n-placeholder="wl_placeholder" required
+                                aria-describedby="wl-msg">
+                            <button type="submit" class="btn" data-i18n="cta_request">Solicitar acceso</button>
                             <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
-                            <p class="wl-fine">Sin spam. Solo el aviso de lanzamiento.</p>
+                            <p class="wl-fine" data-i18n="wl_fine">Sin spam. Solo el aviso de lanzamiento.</p>
                         </form>
 
                         <div class="wl-success is-hidden" id="wl-success" tabindex="-1">
-                            <div class="ok">Estás en la lista</div>
-                            <p>Te escribiremos a <strong id="wl-success-email"></strong> en cuanto tu acceso esté listo.
+                            <div class="ok" data-i18n="wl_success_ok">Estás en la lista</div>
+                            <p id="wl-success-text">Te escribiremos a <strong></strong> en cuanto tu acceso esté listo.
                                 Prepárate para entrenar.</p>
                         </div>
                     </div>
@@ -1730,11 +1774,11 @@
                     <span class="word">OLYMPO</span>
                 </a>
                 <nav class="footer-nav" aria-label="Pie de página">
-                    <a href="#sistema">Sistema</a>
-                    <a href="#ia">Motor de pose</a>
-                    <a href="#biblioteca">Biblioteca</a>
-                    <a href="#roadmap">Roadmap</a>
-                    <a href="#acceso">Acceso beta</a>
+                    <a href="#sistema" data-i18n="nav_system">Sistema</a>
+                    <a href="#ia" data-i18n="foot_pose">Motor de pose</a>
+                    <a href="#biblioteca" data-i18n="nav_library">Biblioteca</a>
+                    <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+                    <a href="#acceso" data-i18n="foot_access">Acceso beta</a>
                 </nav>
             </div>
             <div class="footer-bar">
@@ -1748,6 +1792,170 @@
         (function () {
             'use strict';
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* ============================================================
+               i18n — Español / English
+               ============================================================ */
+            var I18N = {
+                nav_system: { es: 'Sistema', en: 'System' },
+                nav_ai: { es: 'IA', en: 'AI' },
+                nav_library: { es: 'Biblioteca', en: 'Library' },
+                nav_roadmap: { es: 'Roadmap', en: 'Roadmap' },
+                cta_request: { es: 'Solicitar acceso', en: 'Request access' },
+                cta_access: { es: 'Acceso', en: 'Access' },
+                cta_see: { es: 'Ver el sistema', en: 'See the system' },
+
+                hero_eyebrow: { es: '// Entrenador biométrico · Beta v0.9', en: '// Biometric trainer · Beta v0.9' },
+                hero_l1: { es: 'La IA cuenta.', en: 'The AI counts.' },
+                hero_l2: { es: 'Tú levantas.', en: 'You lift.' },
+                hero_sub: { es: 'OLYMPO es un entrenador de fuerza con detección de pose en tiempo real. Cuenta tus repeticiones con la cámara, arma rutinas a tu medida sobre 873 ejercicios y sincroniza cada sesión en la nube.', en: 'OLYMPO is a strength trainer with real-time pose detection. It counts your reps with the camera, builds routines your way from 873 exercises and syncs every session to the cloud.' },
+                hs_exercises: { es: 'Ejercicios', en: 'Exercises' },
+                hs_categories: { es: 'Categorías', en: 'Categories' },
+                hs_live: { es: '<b>IA</b> en vivo', en: '<b>AI</b> live' },
+
+                st_exercises: { es: 'Ejercicios', en: 'Exercises' },
+                st_muscles: { es: 'Grupos musculares', en: 'Muscle groups' },
+                st_categories: { es: 'Categorías', en: 'Categories' },
+                st_offline: { es: 'Offline-first', en: 'Offline-first' },
+
+                sys_eyebrow: { es: '// El sistema', en: '// The system' },
+                sys_h2: { es: 'Todo lo que necesitas<br>para entrenar en serio.', en: 'Everything you need<br>to train for real.' },
+                sys_lede: { es: 'Seis módulos que funcionan como un solo tablero. Sin adornos suaves, sin fricción: registras, la app calcula, tú progresas.', en: 'Six modules that work as a single dashboard. No soft edges, no friction: you log, the app computes, you progress.' },
+                tag_ai: { es: 'IA', en: 'AI' },
+                tag_rut: { es: 'RUT', en: 'RTN' },
+                f_ai_h: { es: 'Conteo con IA', en: 'AI rep counting' },
+                f_ai_p: { es: 'La cámara detecta tu pose con Google ML Kit y cuenta cada repetición en vivo, con feedback de técnica y nivel de confianza.', en: 'The camera reads your pose with Google ML Kit and counts every rep live, with form feedback and a confidence score.' },
+                f_lib_h: { es: '873 ejercicios', en: '873 exercises' },
+                f_lib_p: { es: 'Seis categorías y 16 grupos musculares, cada uno con imagen de referencia. Del press de banca al peso muerto rumano.', en: 'Six categories and 16 muscle groups, each with a reference image. From the bench press to the Romanian deadlift.' },
+                f_rut_h: { es: 'Constructor de rutinas', en: 'Routine builder' },
+                f_rut_p: { es: 'Arma rutinas → días → ejercicios. Series, repeticiones y peso configurables por serie, en kg o lb.', en: 'Build routines → days → exercises. Sets, reps and weight configurable per set, in kg or lb.' },
+                f_rest_h: { es: 'Temporizadores de descanso', en: 'Rest timers' },
+                f_rest_p: { es: 'Descanso global o por ejercicio, con cuenta regresiva y avance automático a la siguiente serie.', en: 'Global or per-exercise rest, with a countdown and auto-advance to the next set.' },
+                f_sync_h: { es: 'Nube + offline', en: 'Cloud + offline' },
+                f_sync_p: { es: 'Local primero, respaldo en la nube con Supabase. Entra con correo o Google y recupera tus rutinas en cualquier dispositivo.', en: 'Local first, backed up to the cloud with Supabase. Sign in with email or Google and get your routines on any device.' },
+                f_ui_h: { es: 'Claro / oscuro', en: 'Light / dark' },
+                f_ui_p: { es: 'El sistema brutalista se adapta a modo claro y oscuro sin perder contraste ni carácter.', en: 'The brutalist system adapts to light and dark mode without losing contrast or character.' },
+
+                ia_eyebrow: { es: '// Motor de pose', en: '// Pose engine' },
+                ia_h2: { es: 'Cada repetición,<br>medida.', en: 'Every rep,<br>measured.' },
+                ia_lede: { es: 'OLYMPO ubica los puntos clave de tu cuerpo —los <em>landmarks</em> de pose— y los pasa por un clasificador k-NN entrenado con el patrón de cada ejercicio. Cuando completas el rango de movimiento, suma la repetición. Sin pulsar nada.', en: 'OLYMPO locates your body\'s key points —the pose <em>landmarks</em>— and runs them through a k-NN classifier trained on each exercise\'s pattern. When you complete the range of motion, it adds the rep. Without tapping a thing.' },
+                ia_p1: { es: 'Detección en tiempo real con la cámara del teléfono.', en: 'Real-time detection with your phone\'s camera.' },
+                ia_p2: { es: 'Cámara flotante (PiP) con zoom de 1x a 5x mientras entrenas.', en: 'Floating camera (PiP) with 1x–5x zoom while you train.' },
+                ia_p3: { es: 'Conteo automático y suavizado para lecturas estables.', en: 'Automatic, smoothed counting for stable readings.' },
+                ia_note: { es: '● En expansión — nuevos ejercicios con IA en cada versión', en: '● Expanding — new AI exercises every release' },
+                ph_aria: { es: 'Pantalla de OLYMPO durante una serie de sentadilla con barra: contador de repeticiones, confianza y cámara de detección de pose.', en: 'OLYMPO screen during a barbell squat set: rep counter, confidence and pose-detection camera.' },
+                ph_set: { es: 'Serie 2 / 4', en: 'Set 2 / 4' },
+                ph_active: { es: '00:00 / Activo', en: '00:00 / Active' },
+                ph_exercise: { es: 'Sentadilla con barra', en: 'Barbell squat' },
+                ph_reps: { es: 'Reps', en: 'Reps' },
+                ph_weight: { es: 'Peso', en: 'Weight' },
+                ph_target: { es: 'Objetivo', en: 'Target' },
+                ph_complete: { es: 'Completar serie', en: 'Complete set' },
+
+                lib_eyebrow: { es: '// Biblioteca', en: '// Library' },
+                lib_h2: { es: '873 ejercicios.<br>Seis frentes.', en: '873 exercises.<br>Six fronts.' },
+                lib_lede: { es: 'Un catálogo pensado para cualquier plan de fuerza o hipertrofia, organizado por zona y grupo muscular.', en: 'A catalog built for any strength or hypertrophy plan, organized by area and muscle group.' },
+                chip_legs: { es: 'Pierna <b>298</b>', en: 'Legs <b>298</b>' },
+                chip_arms: { es: 'Brazo <b>149</b>', en: 'Arms <b>149</b>' },
+                chip_shoulders: { es: 'Hombro <b>127</b>', en: 'Shoulders <b>127</b>' },
+                chip_back: { es: 'Espalda <b>122</b>', en: 'Back <b>122</b>' },
+                chip_core: { es: 'Core <b>93</b>', en: 'Core <b>93</b>' },
+                chip_chest: { es: 'Pecho <b>84</b>', en: 'Chest <b>84</b>' },
+                cap_bench: { es: 'Press de banca', en: 'Bench press' },
+                cap_squat: { es: 'Sentadilla', en: 'Squat' },
+                cap_deadlift: { es: 'Peso muerto', en: 'Deadlift' },
+                cap_military: { es: 'Press militar', en: 'Military press' },
+                cap_pullups: { es: 'Dominadas', en: 'Pull-ups' },
+                cap_latpull: { es: 'Jalón al pecho', en: 'Lat pulldown' },
+                cap_rdl: { es: 'Peso muerto rumano', en: 'Romanian deadlift' },
+                cap_curl: { es: 'Curl con barra', en: 'Barbell curl' },
+                cap_lateral: { es: 'Elevación lateral', en: 'Lateral raise' },
+                cap_arnold: { es: 'Press Arnold', en: 'Arnold press' },
+                cap_incline: { es: 'Press inclinado', en: 'Incline press' },
+                cap_hammer: { es: 'Curl martillo', en: 'Hammer curl' },
+
+                rm_eyebrow: { es: '// Roadmap', en: '// Roadmap' },
+                rm_h2: { es: 'Próximamente<br>en el sistema.', en: 'Coming soon<br>to the system.' },
+                rm_lede: { es: 'OLYMPO está en beta. Esto es lo que viene — construido sobre los datos que ya registras en cada sesión.', en: 'OLYMPO is in beta. Here\'s what\'s coming — built on the data you already log every session.' },
+                rm_next: { es: 'Siguiente', en: 'Next' },
+                rm_planned: { es: 'Planeado', en: 'Planned' },
+                rm_exploring: { es: 'Explorando', en: 'Exploring' },
+                n1_h: { es: 'Analítica de progreso', en: 'Progress analytics' },
+                n1_p: { es: 'Gráficas de tu rendimiento sesión a sesión, por ejercicio.', en: 'Charts of your performance session by session, per exercise.' },
+                n2_h: { es: 'Récords personales', en: 'Personal records' },
+                n2_p: { es: 'Tus PR por ejercicio, detectados automáticamente.', en: 'Your PRs per exercise, detected automatically.' },
+                n3_h: { es: 'Volumen por músculo', en: 'Volume by muscle' },
+                n3_p: { es: 'Cuánto trabajas cada grupo muscular a lo largo del tiempo.', en: 'How much you work each muscle group over time.' },
+                n4_h: { es: 'Más IA', en: 'More AI' },
+                n4_p: { es: 'Conteo con pose para más ejercicios del catálogo.', en: 'Pose counting for more exercises in the catalog.' },
+                n5_h: { es: 'Coach de voz', en: 'Voice coach' },
+                n5_p: { es: 'Indicaciones por audio (TTS) durante la sesión.', en: 'Audio cues (TTS) during your session.' },
+
+                acc_eyebrow: { es: '// Acceso', en: '// Access' },
+                acc_h2: { es: 'Únete a la beta.', en: 'Join the beta.' },
+                acc_lede: { es: 'Plazas limitadas. Deja tu correo y te avisamos en cuanto OLYMPO abra el acceso anticipado.', en: 'Limited spots. Drop your email and we\'ll let you know as soon as OLYMPO opens early access.' },
+                wl_label: { es: 'Tu correo', en: 'Your email' },
+                wl_placeholder: { es: 'nombre@correo.com', en: 'name@email.com' },
+                wl_fine: { es: 'Sin spam. Solo el aviso de lanzamiento.', en: 'No spam. Just the launch notice.' },
+                wl_success_ok: { es: 'Estás en la lista', en: 'You\'re on the list' },
+                wl_success_p: { es: 'Te escribiremos a <strong>{email}</strong> en cuanto tu acceso esté listo. Prepárate para entrenar.', en: 'We\'ll email <strong>{email}</strong> as soon as your access is ready. Get ready to train.' },
+
+                foot_pose: { es: 'Motor de pose', en: 'Pose engine' },
+                foot_access: { es: 'Acceso beta', en: 'Beta access' },
+
+                msg_invalid: { es: 'Ingresa un correo válido.', en: 'Enter a valid email.' },
+                msg_sending: { es: 'Enviando...', en: 'Sending...' },
+                msg_error: { es: 'Algo salió mal. Inténtalo de nuevo.', en: 'Something went wrong. Try again.' },
+
+                doc_title: { es: 'OLYMPO — Entrenador biométrico con IA', en: 'OLYMPO — AI biometric trainer' },
+                doc_desc: { es: 'OLYMPO es un entrenador de fuerza con detección de pose en tiempo real: cuenta tus repeticiones con la cámara sobre 873 ejercicios y rutinas a tu medida. Únete a la beta.', en: 'OLYMPO is a strength trainer with real-time pose detection: it counts your reps with the camera across 873 exercises and routines your way. Join the beta.' }
+            };
+
+            var LANG_KEY = 'olympo-lang';
+            var currentLang = 'es';
+            var lastEmail = '';
+            var langButtons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+            var success = document.getElementById('wl-success');
+            var successText = document.getElementById('wl-success-text');
+
+            function t(key) { var e = I18N[key]; return e ? (e[currentLang] || e.es) : key; }
+
+            function renderSuccess() {
+                if (!successText) return;
+                var safe = lastEmail.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                successText.innerHTML = t('wl_success_p').replace('{email}', '<strong>' + safe + '</strong>');
+            }
+
+            function applyLang(lang) {
+                currentLang = (lang === 'en') ? 'en' : 'es';
+                document.documentElement.lang = currentLang;
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    var v = t(el.getAttribute('data-i18n'));
+                    if (v.indexOf('<') !== -1) el.innerHTML = v; else el.textContent = v;
+                });
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+                    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+                });
+                document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+                    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+                });
+                document.title = t('doc_title');
+                var md = document.querySelector('meta[name="description"]');
+                if (md) md.setAttribute('content', t('doc_desc'));
+                langButtons.forEach(function (b) {
+                    b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === currentLang));
+                });
+                if (success && !success.classList.contains('is-hidden')) renderSuccess();
+                try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+            }
+
+            langButtons.forEach(function (b) {
+                b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+            });
+
+            var savedLang = null;
+            try { savedLang = localStorage.getItem(LANG_KEY); } catch (e) {}
+            applyLang(savedLang || 'es');
 
             /* ---- Conteo ascendente ---- */
             function fmt(n) { return n.toLocaleString('es'); }
@@ -1766,22 +1974,43 @@
                 requestAnimationFrame(tick);
             }
 
-            /* ---- Reveal + disparo de contadores ---- */
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    e.target.classList.add('is-visible');
-                    if (e.target.hasAttribute('data-count')) countUp(e.target);
-                    var inner = e.target.querySelectorAll ? e.target.querySelectorAll('[data-count]') : [];
-                    for (var i = 0; i < inner.length; i++) countUp(inner[i]);
-                    io.unobserve(e.target);
+            /* ---- Reveal + contadores (basado en scroll, robusto) ---- */
+            function inView(el, margin) {
+                var r = el.getBoundingClientRect();
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+                return r.top < (vh - (margin || 0)) && r.bottom > 0;
+            }
+            function reveal(el) {
+                if (el.classList.contains('is-visible')) return;
+                el.classList.add('is-visible');
+                if (el.hasAttribute('data-count')) countUp(el);
+                var inner = el.querySelectorAll('[data-count]');
+                for (var i = 0; i < inner.length; i++) countUp(inner[i]);
+            }
+            var revealPending = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+            var counterPending = Array.prototype.slice.call(document.querySelectorAll('[data-count]'))
+                .filter(function (el) { return !el.closest('.reveal'); });
+            function checkReveals() {
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+                revealPending = revealPending.filter(function (el) {
+                    if (inView(el, vh * 0.08)) { reveal(el); return false; }
+                    return true;
                 });
-            }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-
-            document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-            document.querySelectorAll('[data-count]').forEach(function (el) {
-                if (!el.closest('.reveal')) io.observe(el);
-            });
+                counterPending = counterPending.filter(function (el) {
+                    if (inView(el, 0)) { countUp(el); return false; }
+                    return true;
+                });
+            }
+            var revealTick = false;
+            function onScroll() {
+                if (revealTick) return;
+                revealTick = true;
+                requestAnimationFrame(function () { revealTick = false; checkReveals(); });
+            }
+            checkReveals();
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll, { passive: true });
+            window.addEventListener('load', checkReveals);
 
             /* ---- Parallax del fondo del hero ---- */
             if (!reduce) {
@@ -1832,8 +2061,6 @@
             var form = document.getElementById('waitlist-form');
             var emailInput = document.getElementById('wl-email');
             var msg = document.getElementById('wl-msg');
-            var success = document.getElementById('wl-success');
-            var successEmail = document.getElementById('wl-success-email');
             var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             form.addEventListener('submit', function (e) {
@@ -1842,25 +2069,25 @@
                 msg.className = 'wl-msg';
                 var email = emailInput.value.trim();
                 if (!EMAIL_RE.test(email)) {
-                    msg.textContent = 'Ingresa un correo válido.';
+                    msg.textContent = t('msg_invalid');
                     msg.className = 'wl-msg is-error';
                     emailInput.focus();
                     return;
                 }
                 var btn = form.querySelector('button');
-                var orig = btn.textContent;
                 btn.disabled = true;
-                btn.textContent = 'Enviando...';
+                btn.textContent = t('msg_sending');
                 submitWaitlist(email).then(function () {
-                    successEmail.textContent = email;
+                    lastEmail = email;
+                    renderSuccess();
                     form.classList.add('is-hidden');
                     success.classList.remove('is-hidden');
                     success.focus();
                 }).catch(function (err) {
-                    msg.textContent = (err && err.message) || 'Algo salió mal. Inténtalo de nuevo.';
+                    msg.textContent = (err && err.message) || t('msg_error');
                     msg.className = 'wl-msg is-error';
                     btn.disabled = false;
-                    btn.textContent = orig;
+                    btn.textContent = t('cta_request');
                 });
             });
         })();
