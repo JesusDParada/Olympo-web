@@ -1,0 +1,18 @@
+# app-ads.txt — Authorized Sellers for Apps (IAB Tech Lab)
+#
+# Declara qué redes están autorizadas a vender el inventario publicitario de
+# Olympo. Desde enero de 2025 AdMob EXIGE este archivo para verificar apps
+# nuevas; sin él la app queda en "servicio limitado" de forma permanente.
+#
+# Debe servirse en la RAÍZ del dominio declarado como "Sitio web del
+# desarrollador" en la ficha de Google Play:
+#     https://olympo.com.co/app-ads.txt
+# Requisitos: responder 200, sin login y sin redirección a otro dominio.
+# Google lo rastrea aproximadamente cada 24 h.
+#
+# Flutter copia el contenido de web/ tal cual a la raíz del build, así que este
+# archivo queda servido automáticamente si olympo.com.co sirve `flutter build web`.
+# Si el dominio apunta a otro hosting, hay que subirlo ahí manualmente.
+#
+# El TAG ID f08c47fec0942fa0 es de Google y va literal.
+google.com, pub-8682961637416868, DIRECT, f08c47fec0942fa0
