@@ -18,12 +18,21 @@
   @media (prefers-color-scheme: dark) {
     body { color: #e4e4e7; background: #111113; }
     a { color: #9acc00; }
+    footer { border-top-color: #3f3f46 !important; }
   }
   h1 { font-size: 1.6rem; margin-bottom: 4px; }
   h2 { font-size: 1.15rem; margin-top: 2.2em; }
+  h3 { font-size: 1rem; margin-top: 1.6em; }
   .updated { color: #71717a; font-size: 0.9rem; margin-bottom: 2em; }
   ul { padding-left: 1.3em; }
   a { color: #6b8e00; }
+  footer {
+    margin-top: 3em;
+    padding-top: 1.5em;
+    border-top: 1px solid #d4d4d8;
+    font-size: 0.85rem;
+    color: #71717a;
+  }
 </style>
 </head>
 <body>
@@ -31,19 +40,32 @@
 <!--
   TODO(privacidad): esta es una plantilla generada a partir del código de la
   app, no asesoría legal. Antes de publicarla en producción, conviene que
-  alguien con criterio legal la revise (aplica Ley 1581 de 2012 — Habeas Data,
-  Colombia — y RGPD para usuarios del EEE). Esta URL debe declararse en Google
-  Play (ficha de la app → Privacidad) y en AdMob (mensaje de consentimiento
-  RGPD) como https://olympo.com.co/privacy.html
+  alguien con criterio legal la revise — en particular la sección 4
+  (retención) tiene un plazo de ejemplo sin confirmar con un contador, y el
+  alcance ahora es global (aplica Ley 1581 de 2012 — Habeas Data, Colombia —,
+  RGPD/RGPD del Reino Unido para usuarios del EEE/UK, y CCPA para
+  California).
+
+  Mantenimiento: este archivo es un duplicado intencional de index.html en
+  esta misma carpeta (los dos sirven la misma política; Cloudflare Pages
+  sirve index.html en /privacy/, pero /privacy/privacy.html se deja por
+  compatibilidad con enlaces antiguos). Al editar uno, editar el otro.
+
+  Esta es la URL real de esta página: https://olympo.com.co/privacy/
+  Debe declararse tal cual en Google Play (ficha de la app → Privacidad) y
+  en AdMob (mensaje de consentimiento RGPD). El dominio raíz
+  (https://olympo.com.co/) ya NO es esta página: es la landing de marketing.
 -->
 
 <h1>Política de Privacidad de Olympo</h1>
-<p class="updated">Última actualización: 26 de julio de 2026</p>
+<p class="updated">Última actualización: 1 de agosto de 2026</p>
 
 <p>
   Esta política explica qué datos recopila la aplicación <strong>Olympo</strong>
   (paquete <code>co.com.olympo</code>), para qué se usan y qué opciones tiene el
-  usuario sobre ellos.
+  usuario sobre ellos. Olympo se distribuye a través de Google Play sin
+  restricción de país, así que esta política aplica tanto si nos escribes
+  desde Colombia como desde la Unión Europea, el Reino Unido o California.
 </p>
 
 <h2>1. Responsable</h2>
@@ -78,7 +100,8 @@
   Si activas la detección de pose durante un entrenamiento, la app usa la
   cámara de tu dispositivo para analizar tu postura <strong>en tiempo real y en
   el propio dispositivo</strong>. No grabamos ni subimos el video a nuestros
-  servidores.
+  servidores, y no se usa para identificarte: solo para seguir el movimiento
+  de tus articulaciones mientras entrenas.
 </p>
 
 <h3>Anuncios y publicidad</h3>
@@ -94,9 +117,11 @@
 
 <h3>Pagos</h3>
 <p>
-  La suscripción Premium se procesa a través de Stripe. Nosotros nunca
-  recibimos ni almacenamos los datos de tu tarjeta: el pago ocurre
-  directamente en la página segura de Stripe.
+  La suscripción Premium se gestiona a través de <strong>Google Play
+  Billing</strong>. Nosotros nunca recibimos ni almacenamos los datos de tu
+  tarjeta ni de tu método de pago: la compra ocurre directamente en Google
+  Play, y solo recibimos la confirmación de que tu compra es válida (no los
+  detalles financieros).
 </p>
 
 <h2>3. Con quién compartimos datos</h2>
@@ -104,25 +129,63 @@
   <li><strong>Supabase</strong> — aloja nuestra base de datos y autenticación.</li>
   <li><strong>Google AdMob</strong> — sirve los anuncios a usuarios del plan gratuito.</li>
   <li><strong>Google Sign-In</strong> — si eliges iniciar sesión con tu cuenta de Google.</li>
-  <li><strong>Stripe</strong> — procesa los pagos de la suscripción Premium.</li>
+  <li><strong>Google Play Billing</strong> — procesa los pagos de la suscripción Premium.</li>
 </ul>
 <p>No vendemos tus datos a terceros.</p>
 
-<h2>4. Tus derechos</h2>
+<h2>4. Cuánto tiempo conservamos tus datos</h2>
 <p>
-  Puedes solicitar acceder, corregir o eliminar tus datos, o eliminar tu cuenta
-  por completo, escribiendo a
-  <a href="mailto:jpsystems0@gmail.com">jpsystems0@gmail.com</a>.
+  Si eliminas tu cuenta (desde <em>Menú → Eliminar cuenta</em> dentro de la
+  app, o desde
+  <a href="/delete-account/">nuestra página de eliminación de cuenta</a>
+  si no tienes la app instalada), borramos de inmediato tu perfil, tus
+  rutinas y tu historial de entrenamiento. La única excepción son los
+  registros de compra/facturación, que conservamos el tiempo que exige la
+  normativa contable y tributaria aplicable
+  (habitualmente varios años — <em>a confirmar con un contador; este plazo
+  es orientativo y no asesoría legal ni tributaria</em>).
+</p>
+<p>
+  Eliminar tu cuenta de Olympo <strong>no cancela</strong> una suscripción
+  Premium activa: eso se gestiona por separado desde la Google Play Store.
 </p>
 
-<h2>5. Menores de edad</h2>
-<p>Olympo no está dirigida a menores de 13 años.</p>
+<h2>5. Tus derechos</h2>
+<p>
+  Puedes solicitar acceder, corregir, eliminar o exportar (portabilidad) tus
+  datos, o eliminar tu cuenta por completo, escribiendo a
+  <a href="mailto:jpsystems0@gmail.com">jpsystems0@gmail.com</a> o usando la
+  opción <em>Eliminar cuenta</em> dentro de la app.
+</p>
+<p>
+  Si te encuentras en el Espacio Económico Europeo o el Reino Unido, el RGPD
+  (o el RGPD del Reino Unido) te reconoce además el derecho a limitar u
+  oponerte a ciertos tratamientos, y el derecho a presentar una reclamación
+  ante la autoridad de protección de datos de tu país si consideras que no
+  hemos atendido tu solicitud correctamente.
+</p>
 
-<h2>6. Cambios a esta política</h2>
+<h2>6. Residentes de California (CCPA)</h2>
+<p>
+  No vendemos ni "compartimos" (en el sentido de la CCPA) tus datos
+  personales a terceros. Si eres residente de California, tienes derecho a
+  solicitar qué datos tenemos sobre ti y a pedir que los eliminemos,
+  escribiendo a <a href="mailto:jpsystems0@gmail.com">jpsystems0@gmail.com</a>.
+</p>
+
+<h2>7. Menores de edad</h2>
+<p>Olympo no está dirigida a menores de 16 años.</p>
+
+<h2>8. Cambios a esta política</h2>
 <p>
   Si actualizamos esta política, cambiaremos la fecha de "Última actualización"
   al inicio de esta página.
 </p>
+
+<footer>
+  <a href="/terms/">Términos de Uso</a> ·
+  <a href="/delete-account/">Eliminar cuenta</a>
+</footer>
 
 </body>
 </html>
