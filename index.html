@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OLYMPO — Entrenador biométrico con IA</title>
     <meta name="description"
-        content="OLYMPO es un entrenador de fuerza con detección de pose en tiempo real: cuenta tus repeticiones con la cámara sobre 873 ejercicios y rutinas a tu medida. Únete a la beta.">
+        content="OLYMPO es un entrenador de fuerza con detección de pose en tiempo real: cuenta tus repeticiones con la cámara sobre 873 ejercicios y rutinas a tu medida. Descárgala en Google Play.">
     <meta name="theme-color" content="#111508">
     <link rel="icon" href="assets/olympo-logo.png">
 
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="OLYMPO — Entrenador biométrico con IA">
     <meta property="og:description"
-        content="La IA cuenta. Tú levantas. Detección de pose en tiempo real, 873 ejercicios y rutinas a tu medida.">
+        content="La IA cuenta. Tú levantas. Detección de pose en tiempo real, 873 ejercicios y rutinas a tu medida. Descárgala en Google Play.">
     <meta property="og:image" content="assets/olympo-logo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1067,7 +1067,7 @@
         }
 
         /* ============================================================
-           Waitlist / Acceso
+           Descarga / Google Play
            ============================================================ */
         .access-panel {
             border: 2px solid var(--lime);
@@ -1090,13 +1090,30 @@
             margin-top: 16px;
         }
 
-        .wl-form {
+        .download-card {
+            background: var(--surface);
+            border: 2px solid var(--outline);
+            padding: clamp(24px, 4vw, 36px);
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 20px;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, .4);
+            transition: border-color .2s ease;
         }
 
-        .wl-form label {
+        .download-card:hover {
+            border-color: var(--lime);
+        }
+
+        .download-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--outline);
+            padding-bottom: 12px;
+        }
+
+        .dl-tag {
             font-family: var(--display);
             font-size: 11px;
             font-weight: 600;
@@ -1105,72 +1122,110 @@
             color: var(--lime);
         }
 
-        .wl-form input {
-            background: var(--surface);
-            border: 2px solid var(--outline);
-            color: var(--white);
-            font-family: var(--body);
-            font-size: 16px;
-            padding: 16px;
-            outline: none;
-            transition: border-color .15s ease;
-        }
-
-        .wl-form input:focus {
-            border-color: var(--lime);
-        }
-
-        .wl-form button {
-            width: 100%;
-            justify-content: center;
-            margin-top: 4px;
-        }
-
-        .wl-msg {
-            font-size: 13.5px;
-            min-height: 18px;
-            color: var(--muted);
-        }
-
-        .wl-msg.is-error {
-            color: var(--error);
-        }
-
-        .wl-fine {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .wl-success {
-            border: 2px solid var(--lime);
-            padding: 28px;
-            background: var(--sc);
-        }
-
-        .wl-success .ok {
+        .dl-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-family: var(--display);
-            font-weight: 700;
-            font-size: 20px;
-            color: var(--white);
+            font-size: 11px;
+            color: var(--muted);
             text-transform: uppercase;
-            letter-spacing: -0.01em;
-            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .download-spec {
+            font-size: 14.5px;
+            color: var(--on-var);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .playstore-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background: #000000;
+            color: #ffffff;
+            border: 2px solid var(--lime);
+            padding: 14px 24px;
+            text-decoration: none;
+            transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+            box-shadow: 6px 6px 0 rgba(195, 244, 0, .28);
+            width: 100%;
+        }
+
+        .playstore-badge-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 rgba(195, 244, 0, .45);
+            background: #0d1203;
+        }
+
+        .playstore-badge-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 rgba(195, 244, 0, .4);
+        }
+
+        .play-icon {
+            flex-shrink: 0;
+        }
+
+        .badge-text {
             display: flex;
+            flex-direction: column;
+            text-align: left;
+            line-height: 1.15;
+        }
+
+        .badge-sub {
+            font-family: var(--display);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .badge-title {
+            font-family: var(--display);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: var(--white);
+        }
+
+        .download-card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--outline);
+        }
+
+        .dl-feature {
+            font-family: var(--display);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--lime-dim);
+            letter-spacing: 0.04em;
+        }
+
+        .btn-play {
+            display: inline-flex;
             align-items: center;
             gap: 10px;
         }
 
-        .wl-success .ok::before {
-            content: '';
-            width: 22px;
-            height: 22px;
-            background: var(--lime);
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+        .btn-play-icon {
+            flex-shrink: 0;
         }
 
-        .wl-success p {
-            color: var(--on-var);
-            font-size: 15px;
+        .anchor-target {
+            display: block;
+            position: relative;
+            top: calc(-1 * var(--hud-h) - 16px);
+            visibility: hidden;
         }
 
         .is-hidden {
@@ -1400,14 +1455,18 @@
                 <a href="#ia" data-i18n="nav_ai">IA</a>
                 <a href="#biblioteca" data-i18n="nav_library">Biblioteca</a>
                 <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+                <a href="#descargar" data-i18n="nav_download">Descarga</a>
             </nav>
-            <span class="status"><span class="dot"></span> Beta // System Online</span>
+            <span class="status"><span class="dot"></span> Google Play // Online</span>
             <div class="lang" role="group" aria-label="Idioma / Language">
                 <button type="button" data-lang="es" aria-pressed="true">ES</button>
                 <button type="button" data-lang="en" aria-pressed="false">EN</button>
             </div>
-            <a href="#acceso" class="btn small hud-cta"><span class="cta-full" data-i18n="cta_request">Solicitar
-                    acceso</span><span class="cta-short" data-i18n="cta_access">Acceso</span></a>
+            <a href="https://play.google.com/store/apps/details?id=co.com.olympo&pcampaignid=web_share" target="_blank"
+                rel="noopener noreferrer" class="btn small hud-cta" data-i18n-aria="play_btn_aria"
+                aria-label="Descargar OLYMPO en Google Play"><span class="cta-full"
+                    data-i18n="cta_download">Descargar App</span><span class="cta-short"
+                    data-i18n="cta_download_short">Descargar</span></a>
         </div>
     </header>
 
@@ -1438,7 +1497,7 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <span class="eyebrow boot d1" data-i18n="hero_eyebrow">// Entrenador biométrico · Beta v0.9</span>
+                        <span class="eyebrow boot d1" data-i18n="hero_eyebrow">// Entrenador biométrico con IA · Disponible en Google Play</span>
                         <h1>
                             <span class="line"><span class="l1 clip-in" data-i18n="hero_l1">La IA cuenta.</span></span>
                             <span class="line"><span class="l2 clip-in lime" data-i18n="hero_l2">Tú levantas.</span></span>
@@ -1447,7 +1506,14 @@
                             real. Cuenta tus repeticiones con la cámara, arma rutinas a tu medida sobre 873 ejercicios y
                             sincroniza cada sesión en la nube.</p>
                         <div class="hero-cta boot d5">
-                            <a href="#acceso" class="btn" data-i18n="cta_request">Solicitar acceso</a>
+                            <a href="https://play.google.com/store/apps/details?id=co.com.olympo&pcampaignid=web_share"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-play"
+                                data-i18n-aria="play_btn_aria" aria-label="Descargar OLYMPO en Google Play">
+                                <svg class="btn-play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                    <path d="M3.609 1.814A2.296 2.296 0 0 0 3 3.427v17.146c0 .613.215 1.177.609 1.613l10.184-10.186L3.609 1.814zm13.761 6.609l-3.577 3.577 3.577 3.577 4.025-2.296c1.149-.655 1.149-1.727 0-2.383l-4.025-2.475zM4.887 1.4c-.454 0-.883.136-1.278.414l10.184 10.186 3.577-3.577L6.475 2.2c-.492-.28-1.04-.4-1.588-.4zm0 21.2c.548 0 1.096-.12 1.588-.4l10.895-6.223-3.577-3.577L3.609 22.186c.395.278.824.414 1.278.414z"/>
+                                </svg>
+                                <span data-i18n="cta_download_hero">Descargar en Google Play</span>
+                            </a>
                             <a href="#sistema" class="btn ghost" data-i18n="cta_see">Ver el sistema</a>
                         </div>
                         <div class="hero-stats boot d6">
@@ -1461,7 +1527,7 @@
                     <div class="terminal boot d3" aria-hidden="true">
                         <div class="terminal-head">
                             <span>OLYMPO // Pose Engine</span>
-                            <span>v0.9</span>
+                            <span>v1.0</span>
                         </div>
                         <div class="terminal-logo">
                             <img src="assets/olympo-logo.png" alt="">
@@ -1693,7 +1759,7 @@
                 <div class="head-block reveal">
                     <span class="eyebrow" data-i18n="rm_eyebrow">// Roadmap</span>
                     <h2 class="h2" data-i18n="rm_h2">Próximamente<br>en el sistema.</h2>
-                    <p class="lede" data-i18n="rm_lede">OLYMPO está en beta. Esto es lo que viene — construido sobre los datos que ya
+                    <p class="lede" data-i18n="rm_lede">OLYMPO ya está disponible en Google Play. Esto es lo que viene — construido sobre los datos que ya
                         registras en cada sesión.</p>
                 </div>
 
@@ -1732,32 +1798,45 @@
             </div>
         </section>
 
-        <!-- ===================== ACCESO / WAITLIST ===================== -->
-        <section class="section" id="acceso">
+        <!-- ===================== DESCARGA / GOOGLE PLAY ===================== -->
+        <section class="section" id="descargar">
+            <span id="acceso" class="anchor-target" aria-hidden="true"></span>
             <div class="container">
                 <div class="access-panel reveal">
                     <div class="access-copy">
-                        <span class="eyebrow" data-i18n="acc_eyebrow">// Acceso</span>
-                        <h2 class="h2" data-i18n="acc_h2">Únete a la beta.</h2>
-                        <p class="lede" data-i18n="acc_lede">Plazas limitadas. Deja tu correo y te avisamos en cuanto OLYMPO abra el acceso
-                            anticipado.</p>
+                        <span class="eyebrow" data-i18n="acc_eyebrow">// Descarga</span>
+                        <h2 class="h2" data-i18n="acc_h2">Disponible en Google Play.</h2>
+                        <p class="lede" data-i18n="acc_lede">Instala OLYMPO en tu dispositivo Android y empieza a entrenar con detección biométrica en tiempo real y rutinas a tu medida.</p>
                     </div>
 
                     <div>
-                        <form class="wl-form" id="waitlist-form" novalidate>
-                            <label for="wl-email" data-i18n="wl_label">Tu correo</label>
-                            <input type="email" id="wl-email" name="email" inputmode="email" autocomplete="email"
-                                placeholder="nombre@correo.com" data-i18n-placeholder="wl_placeholder" required
-                                aria-describedby="wl-msg">
-                            <button type="submit" class="btn" data-i18n="cta_request">Solicitar acceso</button>
-                            <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
-                            <p class="wl-fine" data-i18n="wl_fine">Sin spam. Solo el aviso de lanzamiento.</p>
-                        </form>
-
-                        <div class="wl-success is-hidden" id="wl-success" tabindex="-1">
-                            <div class="ok" data-i18n="wl_success_ok">Estás en la lista</div>
-                            <p id="wl-success-text">Te escribiremos a <strong></strong> en cuanto tu acceso esté listo.
-                                Prepárate para entrenar.</p>
+                        <div class="download-card">
+                            <div class="download-card-header">
+                                <span class="dl-tag" data-i18n="dl_platform">Android · Google Play</span>
+                                <span class="dl-status"><span class="dot"></span> Online</span>
+                            </div>
+                            <div class="download-card-body">
+                                <p class="download-spec" data-i18n="dl_desc">Entrenador biométrico con IA, visión artificial y 873 ejercicios listos en tu teléfono.</p>
+                                <a href="https://play.google.com/store/apps/details?id=co.com.olympo&pcampaignid=web_share"
+                                    target="_blank" rel="noopener noreferrer" class="playstore-badge-btn"
+                                    data-i18n-aria="play_btn_aria" aria-label="Descargar OLYMPO en Google Play">
+                                    <svg class="play-icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                                        <path d="M3.609 1.814L13.793 12 3.61 22.186A2.296 2.296 0 0 1 3 20.573V3.427c0-.612.215-1.176.609-1.613z" fill="#00E676" />
+                                        <path d="M17.37 8.423l-3.577 3.577 3.577 3.577 4.025-2.296c1.149-.655 1.149-1.727 0-2.383L17.37 8.423z" fill="#FFD600" />
+                                        <path d="M13.793 12L3.609 1.814A2.08 2.08 0 0 1 4.887 1.4c.548 0 1.096.164 1.588.444l10.895 6.223L13.793 12z" fill="#00B0FF" />
+                                        <path d="M13.793 12l3.577 3.577-10.895 6.223a3.197 3.197 0 0 1-1.588.444 2.08 2.08 0 0 1-1.278-.414L13.793 12z" fill="#FF3D00" />
+                                    </svg>
+                                    <div class="badge-text">
+                                        <span class="badge-sub" data-i18n="badge_sub">DISPONIBLE EN</span>
+                                        <span class="badge-title">Google Play</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="download-card-footer">
+                                <span class="dl-feature" data-i18n="dl_feat1">✓ Conteo por cámara</span>
+                                <span class="dl-feature" data-i18n="dl_feat2">✓ 100% Gratis</span>
+                                <span class="dl-feature" data-i18n="dl_feat3">✓ Offline-first</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1778,12 +1857,15 @@
                     <a href="#ia" data-i18n="foot_pose">Motor de pose</a>
                     <a href="#biblioteca" data-i18n="nav_library">Biblioteca</a>
                     <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
-                    <a href="#acceso" data-i18n="foot_access">Acceso beta</a>
+                    <a href="#descargar" data-i18n="nav_download">Descarga</a>
+                    <a href="https://play.google.com/store/apps/details?id=co.com.olympo&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" data-i18n="foot_download">Google Play Store</a>
+                    <a href="/privacy/" data-i18n="foot_privacy">Privacidad</a>
+                    <a href="/terms/" data-i18n="foot_terms">Términos</a>
                 </nav>
             </div>
             <div class="footer-bar">
                 <span class="tagline">OLYMPO Cyber-Systems // Gateway Secure Protocol</span>
-                <span>v0.9 · Beta &nbsp;·&nbsp; © 2026 OLYMPO</span>
+                <span>Google Play Store &nbsp;·&nbsp; © 2026 OLYMPO</span>
             </div>
         </div>
     </footer>
@@ -1801,11 +1883,14 @@
                 nav_ai: { es: 'IA', en: 'AI' },
                 nav_library: { es: 'Biblioteca', en: 'Library' },
                 nav_roadmap: { es: 'Roadmap', en: 'Roadmap' },
-                cta_request: { es: 'Solicitar acceso', en: 'Request access' },
-                cta_access: { es: 'Acceso', en: 'Access' },
+                nav_download: { es: 'Descarga', en: 'Download' },
+                cta_download: { es: 'Descargar App', en: 'Download App' },
+                cta_download_short: { es: 'Descargar', en: 'Download' },
+                cta_download_hero: { es: 'Descargar en Google Play', en: 'Download on Google Play' },
                 cta_see: { es: 'Ver el sistema', en: 'See the system' },
+                play_btn_aria: { es: 'Descargar OLYMPO en Google Play', en: 'Download OLYMPO on Google Play' },
 
-                hero_eyebrow: { es: '// Entrenador biométrico · Beta v0.9', en: '// Biometric trainer · Beta v0.9' },
+                hero_eyebrow: { es: '// Entrenador biométrico con IA · Disponible en Google Play', en: '// AI Biometric Trainer · Available on Google Play' },
                 hero_l1: { es: 'La IA cuenta.', en: 'The AI counts.' },
                 hero_l2: { es: 'Tú levantas.', en: 'You lift.' },
                 hero_sub: { es: 'OLYMPO es un entrenador de fuerza con detección de pose en tiempo real. Cuenta tus repeticiones con la cámara, arma rutinas a tu medida sobre 873 ejercicios y sincroniza cada sesión en la nube.', en: 'OLYMPO is a strength trainer with real-time pose detection. It counts your reps with the camera, builds routines your way from 873 exercises and syncs every session to the cloud.' },
@@ -1876,7 +1961,7 @@
 
                 rm_eyebrow: { es: '// Roadmap', en: '// Roadmap' },
                 rm_h2: { es: 'Próximamente<br>en el sistema.', en: 'Coming soon<br>to the system.' },
-                rm_lede: { es: 'OLYMPO está en beta. Esto es lo que viene — construido sobre los datos que ya registras en cada sesión.', en: 'OLYMPO is in beta. Here\'s what\'s coming — built on the data you already log every session.' },
+                rm_lede: { es: 'OLYMPO ya está disponible en Google Play. Esto es lo que viene — construido sobre los datos que ya registras en cada sesión.', en: 'OLYMPO is now available on Google Play. Here\'s what\'s coming — built on the data you already log every session.' },
                 rm_next: { es: 'Siguiente', en: 'Next' },
                 rm_planned: { es: 'Planeado', en: 'Planned' },
                 rm_exploring: { es: 'Explorando', en: 'Exploring' },
@@ -1891,40 +1976,30 @@
                 n5_h: { es: 'Coach de voz', en: 'Voice coach' },
                 n5_p: { es: 'Indicaciones por audio (TTS) durante la sesión.', en: 'Audio cues (TTS) during your session.' },
 
-                acc_eyebrow: { es: '// Acceso', en: '// Access' },
-                acc_h2: { es: 'Únete a la beta.', en: 'Join the beta.' },
-                acc_lede: { es: 'Plazas limitadas. Deja tu correo y te avisamos en cuanto OLYMPO abra el acceso anticipado.', en: 'Limited spots. Drop your email and we\'ll let you know as soon as OLYMPO opens early access.' },
-                wl_label: { es: 'Tu correo', en: 'Your email' },
-                wl_placeholder: { es: 'nombre@correo.com', en: 'name@email.com' },
-                wl_fine: { es: 'Sin spam. Solo el aviso de lanzamiento.', en: 'No spam. Just the launch notice.' },
-                wl_success_ok: { es: 'Estás en la lista', en: 'You\'re on the list' },
-                wl_success_p: { es: 'Te escribiremos a <strong>{email}</strong> en cuanto tu acceso esté listo. Prepárate para entrenar.', en: 'We\'ll email <strong>{email}</strong> as soon as your access is ready. Get ready to train.' },
+                acc_eyebrow: { es: '// Descarga', en: '// Download' },
+                acc_h2: { es: 'Disponible en Google Play.', en: 'Available on Google Play.' },
+                acc_lede: { es: 'Instala OLYMPO en tu dispositivo Android y empieza a entrenar con detección biométrica en tiempo real y rutinas a tu medida.', en: 'Install OLYMPO on your Android device and start training with real-time biometric detection and personalized routines.' },
+                dl_platform: { es: 'Android · Google Play', en: 'Android · Google Play' },
+                dl_desc: { es: 'Entrenador biométrico con IA, visión artificial y 873 ejercicios listos en tu teléfono.', en: 'AI biometric trainer with computer vision and 873 exercises ready on your phone.' },
+                badge_sub: { es: 'DISPONIBLE EN', en: 'GET IT ON' },
+                dl_feat1: { es: '✓ Conteo por cámara', en: '✓ Camera rep counting' },
+                dl_feat2: { es: '✓ 100% Gratis', en: '✓ 100% Free' },
+                dl_feat3: { es: '✓ Offline-first', en: '✓ Offline-first' },
 
                 foot_pose: { es: 'Motor de pose', en: 'Pose engine' },
-                foot_access: { es: 'Acceso beta', en: 'Beta access' },
-
-                msg_invalid: { es: 'Ingresa un correo válido.', en: 'Enter a valid email.' },
-                msg_sending: { es: 'Enviando...', en: 'Sending...' },
-                msg_error: { es: 'Algo salió mal. Inténtalo de nuevo.', en: 'Something went wrong. Try again.' },
+                foot_download: { es: 'Google Play Store', en: 'Google Play Store' },
+                foot_privacy: { es: 'Privacidad', en: 'Privacy' },
+                foot_terms: { es: 'Términos', en: 'Terms' },
 
                 doc_title: { es: 'OLYMPO — Entrenador biométrico con IA', en: 'OLYMPO — AI biometric trainer' },
-                doc_desc: { es: 'OLYMPO es un entrenador de fuerza con detección de pose en tiempo real: cuenta tus repeticiones con la cámara sobre 873 ejercicios y rutinas a tu medida. Únete a la beta.', en: 'OLYMPO is a strength trainer with real-time pose detection: it counts your reps with the camera across 873 exercises and routines your way. Join the beta.' }
+                doc_desc: { es: 'OLYMPO es un entrenador de fuerza con detección de pose en tiempo real: cuenta tus repeticiones con la cámara sobre 873 ejercicios y rutinas a tu medida. Descárgala en Google Play.', en: 'OLYMPO is a strength trainer with real-time pose detection: it counts your reps with the camera across 873 exercises and routines your way. Download on Google Play.' }
             };
 
             var LANG_KEY = 'olympo-lang';
             var currentLang = 'es';
-            var lastEmail = '';
             var langButtons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
-            var success = document.getElementById('wl-success');
-            var successText = document.getElementById('wl-success-text');
 
             function t(key) { var e = I18N[key]; return e ? (e[currentLang] || e.es) : key; }
-
-            function renderSuccess() {
-                if (!successText) return;
-                var safe = lastEmail.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                successText.innerHTML = t('wl_success_p').replace('{email}', '<strong>' + safe + '</strong>');
-            }
 
             function applyLang(lang) {
                 currentLang = (lang === 'en') ? 'en' : 'es';
@@ -1945,7 +2020,6 @@
                 langButtons.forEach(function (b) {
                     b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === currentLang));
                 });
-                if (success && !success.classList.contains('is-hidden')) renderSuccess();
                 try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
             }
 
@@ -2028,68 +2102,6 @@
                     }, { passive: true });
                 }
             }
-
-            /* ============================================================
-               WAITLIST
-               ------------------------------------------------------------
-               submitWaitlist(email): PUNTO DE INTEGRACIÓN DE BACKEND.
-               Hoy resuelve del lado del cliente (muestra éxito) SIN persistir.
-               Para guardar los correos de verdad, crea una tabla `waitlist`
-               en Supabase con una policy RLS de INSERT público y descomenta
-               el bloque de abajo (reusa el mismo proyecto que las páginas de
-               Pagina/). Alternativa: apuntar a Formspree u otro endpoint.
-               ============================================================ */
-            function submitWaitlist(email) {
-                // --- Supabase (descomentar tras crear la tabla `waitlist`) ---
-                // var SUPABASE_URL = 'https://tuzsmkhqxcoamfjxqrpi.supabase.co';
-                // var SUPABASE_ANON_KEY = 'sb_publishable_6h45wL9-0iJIoQoNzTqAGg_JdY9XmCF';
-                // return fetch(SUPABASE_URL + '/rest/v1/waitlist', {
-                //     method: 'POST',
-                //     headers: {
-                //         'Content-Type': 'application/json',
-                //         'apikey': SUPABASE_ANON_KEY,
-                //         'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-                //         'Prefer': 'return=minimal'
-                //     },
-                //     body: JSON.stringify({ email: email })
-                // }).then(function (r) { if (!r.ok) throw new Error('No se pudo registrar tu correo. Inténtalo de nuevo.'); });
-
-                // Sin backend conectado: simulamos éxito.
-                return new Promise(function (res) { setTimeout(res, 450); });
-            }
-
-            var form = document.getElementById('waitlist-form');
-            var emailInput = document.getElementById('wl-email');
-            var msg = document.getElementById('wl-msg');
-            var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                msg.textContent = '';
-                msg.className = 'wl-msg';
-                var email = emailInput.value.trim();
-                if (!EMAIL_RE.test(email)) {
-                    msg.textContent = t('msg_invalid');
-                    msg.className = 'wl-msg is-error';
-                    emailInput.focus();
-                    return;
-                }
-                var btn = form.querySelector('button');
-                btn.disabled = true;
-                btn.textContent = t('msg_sending');
-                submitWaitlist(email).then(function () {
-                    lastEmail = email;
-                    renderSuccess();
-                    form.classList.add('is-hidden');
-                    success.classList.remove('is-hidden');
-                    success.focus();
-                }).catch(function (err) {
-                    msg.textContent = (err && err.message) || t('msg_error');
-                    msg.className = 'wl-msg is-error';
-                    btn.disabled = false;
-                    btn.textContent = t('cta_request');
-                });
-            });
         })();
     </script>
 </body>
